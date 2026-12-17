@@ -1,0 +1,158 @@
+// Portfolio content, served by GET /api/profile.
+// Edit here; the site picks up changes within a few minutes (or on restart).
+
+export type Job = {
+  when: string;
+  role: string;
+  org: string;
+  place: string;
+  current?: boolean;
+  points: string[];
+  tools?: string[];
+};
+
+export type Build = { title: string; where: string; text: string; featured?: boolean };
+export type Project = { year: string; title: string; stack: string[]; text: string };
+export type Cert = { name: string; issuer: string; date: string; url?: string };
+
+export type Profile = {
+  name: string;
+  role: string;
+  intro: string;
+  location: string;
+  email: string;
+  links: { linkedin: string; github: string };
+  jobs: Job[];
+  builds: Build[];
+  projects: Project[];
+  skills: { group: string; items: string[] }[];
+  award: { title: string; event: string; text: string };
+  certs: Cert[];
+  education: { school: string; degree: string; years: string }[];
+};
+
+export const profile: Profile = {
+  name: "Alyssa Alexandra Lee",
+  role: "Data analyst working in Python, SQL and machine learning",
+  intro:
+    "I’m a data analyst at Docquity, a professional network for doctors in Southeast Asia, where I work on data pipelines, data models and the tools built on them. Before that I spent two years in the Visayas electricity market, forecasting spot prices and building real-time trading dashboards.",
+  location: "Iloilo, Philippines",
+  email: "alyssaalexandralee@gmail.com",
+  links: {
+    linkedin: "https://www.linkedin.com/in/alyssaalexandralee/",
+    github: "https://github.com/yssology",
+  },
+  jobs: [
+    {
+      when: "Apr 2026 – present",
+      role: "Data Analyst",
+      org: "Docquity",
+      place: "Taguig, Metro Manila, hybrid",
+      current: true,
+      points: ["Work across the data stack: pipelines, data models and the apps built on top of them."],
+      tools: ["Python", "SQL", "Amazon Redshift", "PostgreSQL", "Data modeling", "Flask", "Next.js", "TypeScript"],
+    },
+    {
+      when: "Sep 2025 – Apr 2026",
+      role: "Energy Data Scientist",
+      org: "Primelectric Holdings Inc.",
+      place: "Iloilo City, on-site",
+      points: [
+        "Led development of a WESM price forecasting tool: machine learning models served through a REST API, fed by automated data pipelines for real-time forecasts.",
+        "Wrote Python automation scripts to streamline department workflows.",
+        "Maintained and improved the team’s analytics dashboards.",
+        "Prepared the end-of-day market report.",
+      ],
+    },
+    {
+      when: "May 2024 – Sep 2025",
+      role: "Energy Sourcing and Trading Specialist",
+      org: "MORE Electric and Power Corporation",
+      place: "Iloilo City, on-site",
+      points: [
+        "Built real-time energy trading dashboards for MORE Power and Negros Electric and Power Corporation.",
+        "Built MORE’s rates and statistics dashboards and the department’s task tracker app.",
+        "Mapped power plants in QGIS, with each plant showing the utilities it serves and its average generation cost.",
+        "Managed the day-ahead projection when needed.",
+      ],
+    },
+    {
+      when: "Mar 2024 – Apr 2024",
+      role: "Artificial Intelligence Intern",
+      org: "Suvidha Foundation",
+      place: "Remote",
+      points: ["Completed a two-month AI internship with a completion certificate."],
+    },
+    {
+      when: "Jun 2022 – Aug 2022",
+      role: "Data Analytics Intern",
+      org: "Dashlabs.ai (YC W21)",
+      place: "Remote",
+      points: [
+        "Built a Selenium web scraper that collected medical laboratory test data worldwide into five CSV datasets.",
+        "Did data wrangling and exploratory data analysis for a PhilHealth project.",
+      ],
+    },
+  ],
+  builds: [
+    {
+      featured: true,
+      title: "WESM price forecasting tool",
+      where: "Primelectric Holdings, 2025–2026",
+      text: "Machine learning models that forecast hourly prices on the Philippine Wholesale Electricity Spot Market, served through a RESTful API and fed by automated pipelines so forecasts refresh in real time and plug into the trading team’s planning.",
+    },
+    {
+      title: "Real-time energy trading dashboards",
+      where: "MORE Power and NEPC, 2024–2025",
+      text: "Live trading dashboards built for two distribution utilities, MORE Power and Negros Electric and Power Corporation.",
+    },
+    {
+      title: "Rates and statistics dashboards",
+      where: "MORE Power, 2024–2025",
+      text: "Dashboards that put the utility’s rates and operating statistics in one place for the department.",
+    },
+    {
+      title: "Power plant map",
+      where: "MORE Power, QGIS",
+      text: "An interactive map of independent power producers. Click a plant to see its name, the utilities it serves and its average generation cost.",
+    },
+    {
+      title: "Task tracker and automation scripts",
+      where: "MORE Power and Primelectric",
+      text: "A task tracker app for the department and Python scripts that replaced repetitive manual reporting steps.",
+    },
+  ],
+  projects: [
+    { year: "2022–23", title: "Mapuslan", stack: ["Python", "YOLOv5", "Mobile"], text: "Undergraduate thesis: a mobile app that detects waste categories with the YOLOv5 object detection model." },
+    { year: "2023", title: "Helmet Detection", stack: ["Python", "Computer vision"], text: "Detects whether a person in a video is wearing a helmet." },
+    { year: "2023", title: "Milkfish Fry Counter", stack: ["Python", "Computer vision"], text: "Counts the number of milkfish fry in an image." },
+    { year: "2022", title: "Lung cancer prediction", stack: ["Python", "Machine learning"], text: "Compared Naïve Bayes and logistic regression for predicting lung cancer, measured by accuracy, precision, recall, F1 score and confusion matrix." },
+    { year: "2022", title: "NESclopedia", stack: ["Dart", "Mobile"], text: "A reference app about nearly extinct species found in the Philippines." },
+    { year: "2021", title: "Kontra COVID Essentials", stack: ["HTML", "CSS", "JavaScript"], text: "A web storefront for COVID-19 essentials with products, reviews, about and queries sections." },
+    { year: "2020–21", title: "ISB Stock Management", stack: ["Java"], text: "An online inventory system built for Iloilo Shanghai Bazar Inc. to track stock levels." },
+    { year: "2019", title: "Pythons and Ladders", stack: ["Python"], text: "A personalised take on the board game Snakes and Ladders." },
+  ],
+  skills: [
+    { group: "Languages and frameworks", items: ["Python", "SQL", "TypeScript", "Next.js", "Flask", "Dart", "Java", "HTML and CSS"] },
+    { group: "Data", items: ["PostgreSQL", "Amazon Redshift", "Data pipelines", "Data modeling", "Tableau", "QGIS", "Selenium"] },
+    { group: "Machine learning", items: ["Forecasting models", "Computer vision", "YOLOv5", "Statistics", "Claude Code"] },
+  ],
+  award: {
+    title: "1st runner-up",
+    event: "Diliman Solutions Challenge 2022",
+    text: "A nationwide college competition. Our team placed 2nd of 16 with Mapuslan, an app that lets people sell recyclables to local crafters.",
+  },
+  certs: [
+    { name: "Market Monitoring Indices and Reports Training", issuer: "PEMC", date: "Mar 2026" },
+    { name: "Reserve Market Compliance Training", issuer: "PEMC", date: "Feb 2026" },
+    { name: "Foundations of AI and Machine Learning", issuer: "Microsoft", date: "Feb 2026" },
+    { name: "WCO Certification Fundamentals Training", issuer: "PEMC", date: "Jan 2026" },
+    { name: "Introduction to Tableau", issuer: "Tableau Learning Partner", date: "Nov 2025" },
+    { name: "Exploratory Data Analysis for Machine Learning", issuer: "IBM", date: "Nov 2025" },
+    { name: "WCO Summit 2025", issuer: "PEMC", date: "Oct 2025" },
+    { name: "WESM Governance Training", issuer: "PEMC", date: "Sep 2025" },
+    { name: "Forecast Accuracy Standards Compliance Training", issuer: "PEMC", date: "Jun 2025" },
+    { name: "WCO Certification Fundamentals Training", issuer: "PEMC", date: "Jan 2025" },
+  ],
+  education: [{ school: "University of the Philippines", degree: "BS Computer Science", years: "2019–2023" }],
+};
