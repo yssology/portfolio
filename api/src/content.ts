@@ -36,7 +36,7 @@ export const profile: Profile = {
   role: "Data analyst working in Python, SQL and machine learning",
   intro:
     "I’m a data analyst at Docquity, a professional network for doctors in Southeast Asia, where I build models and tools that help pharma brands reach the right doctors with the right content. Before that I spent two years in the Visayas electricity market, forecasting spot prices and building real-time trading dashboards.",
-  location: "Iloilo, Philippines",
+  location: "Makati, Philippines",
   email: "alyssaalexandralee@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/alyssaalexandralee/",
