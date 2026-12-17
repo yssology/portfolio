@@ -25,10 +25,18 @@ const mailer =
       })
     : null;
 
+// Vercel's disk is read-only, so there messages go by email (set the SMTP_* variables).
+const saveToFile = !process.env.VERCEL || !!process.env.MESSAGES_FILE;
+
 export async function saveMessage(msg: ContactMessage, ip: string) {
   const record = { name: msg.name, email: msg.email, message: msg.message, ip, receivedAt: new Date().toISOString() };
-  await mkdir(dirname(file), { recursive: true });
-  await appendFile(file, JSON.stringify(record) + "\n", "utf8");
+  if (saveToFile) {
+    await mkdir(dirname(file), { recursive: true });
+    await appendFile(file, JSON.stringify(record) + "\n", "utf8");
+  } else if (!mailer) {
+    // No disk and no email set up: keep the message in the deployment's logs
+    console.log("contact message", JSON.stringify(record));
+  }
 
   if (mailer) {
     await mailer.sendMail({

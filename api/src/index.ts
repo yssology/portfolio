@@ -51,7 +51,12 @@ app.post("/api/contact", async (c) => {
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 
-const port = Number(process.env.PORT ?? 4000);
-serve({ fetch: app.fetch, port }, (info) => {
-  console.log(`API listening on http://localhost:${info.port}`);
-});
+// Vercel runs the exported app as a function; locally we start a Node server.
+export default app;
+
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT ?? 4000);
+  serve({ fetch: app.fetch, port }, (info) => {
+    console.log(`API listening on http://localhost:${info.port}`);
+  });
+}

@@ -35,7 +35,7 @@ export const profile: Profile = {
   name: "Alyssa Alexandra Lee",
   role: "Data analyst working in Python, SQL and machine learning",
   intro:
-    "I’m a data analyst at Docquity, a professional network for doctors in Southeast Asia, where I work on data pipelines, data models and the tools built on them. Before that I spent two years in the Visayas electricity market, forecasting spot prices and building real-time trading dashboards.",
+    "I’m a data analyst at Docquity, a professional network for doctors in Southeast Asia, where I build models and tools that help pharma brands reach the right doctors with the right content. Before that I spent two years in the Visayas electricity market, forecasting spot prices and building real-time trading dashboards.",
   location: "Iloilo, Philippines",
   email: "alyssaalexandralee@gmail.com",
   links: {
@@ -49,7 +49,15 @@ export const profile: Profile = {
       org: "Docquity",
       place: "Taguig, Metro Manila, hybrid",
       current: true,
-      points: ["Work across the data stack: pipelines, data models and the apps built on top of them."],
+      points: [
+        "Built a molecule-level HCP lookalike model that finds doctors who resemble current prescribers of specific molecules, helping brands reach likely new prescribers.",
+        "Developed a Medical Theme Preference Model that groups HCPs across six Southeast Asian markets by the medical content themes they engage with, refined over four versions to give each HCP a quarterly theme preference for content targeting.",
+        "Created the AIDE Lookalike App, giving teams a self-serve way to build high-value HCP audiences.",
+        "Built the Integrated Pillar Scores dashboard, bringing campaign performance across pillars into one view.",
+        "Prepare insights for selected Quarterly Business Reviews, turning campaign data into recommendations for pharma clients.",
+        "Handle data requests from Account Managers with clear, client-ready analyses.",
+        "Maintain and update a client’s sales template, keeping its data accurate and consistent.",
+      ],
       tools: ["Python", "SQL", "Amazon Redshift", "PostgreSQL", "Data modeling", "Flask", "Next.js", "TypeScript"],
     },
     {
@@ -96,20 +104,30 @@ export const profile: Profile = {
   ],
   builds: [
     {
+      title: "HCP lookalike model and AIDE Lookalike App",
+      where: "Docquity, 2026",
+      text: "A molecule-level model that finds doctors who resemble current prescribers of a molecule, and a self-serve app that lets teams build high-value HCP audiences from it.",
+    },
+    {
+      title: "Medical Theme Preference Model",
+      where: "Docquity, 2026",
+      text: "Groups HCPs across six Southeast Asian markets by the medical content themes they engage with, giving each one a quarterly theme preference for content targeting. Refined over four versions.",
+    },
+    {
+      title: "Integrated Pillar Scores dashboard",
+      where: "Docquity, 2026",
+      text: "Brings campaign performance across pillars into one view.",
+    },
+    {
       featured: true,
       title: "WESM price forecasting tool",
       where: "Primelectric Holdings, 2025–2026",
       text: "Machine learning models that forecast hourly prices on the Philippine Wholesale Electricity Spot Market, served through a RESTful API and fed by automated pipelines so forecasts refresh in real time and plug into the trading team’s planning.",
     },
     {
-      title: "Real-time energy trading dashboards",
+      title: "Energy trading, rates and statistics dashboards",
       where: "MORE Power and NEPC, 2024–2025",
-      text: "Live trading dashboards built for two distribution utilities, MORE Power and Negros Electric and Power Corporation.",
-    },
-    {
-      title: "Rates and statistics dashboards",
-      where: "MORE Power, 2024–2025",
-      text: "Dashboards that put the utility’s rates and operating statistics in one place for the department.",
+      text: "Real-time trading dashboards for two distribution utilities, MORE Power and Negros Electric and Power Corporation, plus MORE’s rates and statistics dashboards.",
     },
     {
       title: "Power plant map",

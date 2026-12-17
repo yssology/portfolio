@@ -35,9 +35,12 @@ Everything on the page (jobs, projects, certifications, skills) lives in `api/sr
 
 Contact messages are appended to `api/data/messages.jsonl`. To also get each one by email, fill in the `SMTP_*` and `CONTACT_TO` settings in `api/.env` (for Gmail, use an app password). Each visitor can send up to 5 messages every 10 minutes, and a hidden field filters out most bots.
 
-## Deploy
+## Deploy on Vercel
 
-The site needs a running Node server, so GitHub Pages can't host it. One setup that works:
+Create two Vercel projects from this repo:
 
-1. **API** on Render, Railway or Fly.io: root folder `api`, build `npm install && npm run build`, start `npm start`. Set `WEB_ORIGIN` to the site's address. On hosts with temporary disks, turn on SMTP so messages reach your inbox.
-2. **Site** on Vercel: root folder `web`. Set `API_URL` and `NEXT_PUBLIC_API_URL` to the API's public address.
+1. **API**: Root Directory `api` (Vercel detects Hono). Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `CONTACT_TO` so contact messages reach your inbox; Vercel can't save them to a file. Without SMTP they only appear in the deployment's logs.
+2. **Site**: Root Directory `web` (Vercel detects Next.js). Set `API_URL` and `NEXT_PUBLIC_API_URL` to the API's address.
+3. Back in the API project, set `WEB_ORIGIN` to the site's address and redeploy, so the contact form is allowed to call the API.
+
+GitHub Pages can't host this version, because the site needs a Node server.

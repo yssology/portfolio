@@ -99,7 +99,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="head">
               <h2 id="work-h">Selected work</h2>
-              <p>Tools I built on the job for energy trading and operations teams.</p>
+              <p>Models, apps and dashboards I’ve built on the job, from healthcare marketing to electricity trading.</p>
             </div>
             <article className="feature">
               <span className="tape" aria-hidden="true" />
