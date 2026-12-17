@@ -7,7 +7,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const SKIN = "#fde5d6";
 const SKIN_SHADE = "#f3c9b4";
-const SHIRT = "#1e1a1c";
+const BLAZER = "#2f2838";
+const LAPEL = "#3c3447";
+const BLOUSE = "#fbf8fa";
 const OUT = "#3b2623"; // outline colour
 const OW = 3.5; // outline width
 const SHINE = "#6e5a5c";
@@ -111,16 +113,28 @@ export default function Avatar() {
               <path d="M150 50 C86 50 52 96 52 160 C52 210 56 250 60 290 L76 300 L86 284 L98 298 L108 280 L192 280 L202 298 L214 284 L224 300 L240 290 C244 250 248 210 248 160 C248 96 214 50 150 50 Z" fill="url(#hairGrad)" stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
             </g>
 
-            {/* Neck and small black polo (bust) */}
+            {/* Neck and formal outfit: blazer over a white collared blouse */}
             <path d="M138 224 L138 254 L150 268 L162 254 L162 224 Z" fill={SKIN} stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
             <path d="M139 232 Q150 244 161 232 L161 226 L139 226 Z" fill={SKIN_SHADE} />
-            <path d="M84 324 C82 296 92 278 116 270 C126 266 134 262 140 258 L150 268 L160 258 C166 262 174 266 184 270 C208 278 218 296 216 324 C190 334 110 334 84 324 Z" fill={SHIRT} stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
-            <path d="M141 254 Q150 266 159 254" fill="none" stroke="#e4e3ec" strokeWidth="1.6" />
-            <path d="M150 262 l1.8 3.6 4 .5 -2.9 2.7 .8 4 -3.7-2 -3.7 2 .8-4 -2.9-2.7 4-.5Z" fill="#f1f0f7" stroke="#a9a7b8" strokeWidth=".6" />
-            <path d="M138 256 C142 262 146 266 150 270 L140 280 L124 266 Z" fill="#2c2529" stroke={OUT} strokeWidth="2.8" strokeLinejoin="round" />
-            <path d="M162 256 C158 262 154 266 150 270 L160 280 L176 266 Z" fill="#2c2529" stroke={OUT} strokeWidth="2.8" strokeLinejoin="round" />
-            <path d="M145 276 L145 306 L155 306 L155 276" fill="none" stroke="#3d353a" strokeWidth="2" />
-            <circle cx="150" cy="290" r="2.8" fill="#5d5459" />
+            {/* blazer */}
+            <path d="M84 324 C82 296 92 278 116 270 C126 266 134 262 140 258 L150 268 L160 258 C166 262 174 266 184 270 C208 278 218 296 216 324 C190 334 110 334 84 324 Z" fill={BLAZER} stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
+            {/* blouse showing in the V */}
+            <path d="M130 258 L150 306 L170 258 Z" fill={BLOUSE} stroke={OUT} strokeWidth="2.8" strokeLinejoin="round" />
+            <path d="M150 276 L150 304" stroke="#d9d3dc" strokeWidth="1.6" />
+            <circle cx="150" cy="286" r="2" fill="#cfc8d3" />
+            {/* necklace over the blouse */}
+            <path d="M142 256 Q150 266 158 256" fill="none" stroke="#b7b4c6" strokeWidth="1.6" />
+            <path d="M150 264 l1.8 3.6 4 .5 -2.9 2.7 .8 4 -3.7-2 -3.7 2 .8-4 -2.9-2.7 4-.5Z" fill="#f1f0f7" stroke="#8d8aa0" strokeWidth=".8" />
+            {/* blouse collar points */}
+            <path d="M138 254 C141 260 145 265 150 270 L141 279 L127 264 Z" fill={BLOUSE} stroke={OUT} strokeWidth="2.6" strokeLinejoin="round" />
+            <path d="M162 254 C159 260 155 265 150 270 L159 279 L173 264 Z" fill={BLOUSE} stroke={OUT} strokeWidth="2.6" strokeLinejoin="round" />
+            {/* notched blazer lapels */}
+            <path d="M124 266 L148 310 L138 312 L114 288 L121 280 L117 274 Z" fill={LAPEL} stroke={OUT} strokeWidth="2.8" strokeLinejoin="round" />
+            <path d="M176 266 L152 310 L162 312 L186 288 L179 280 L183 274 Z" fill={LAPEL} stroke={OUT} strokeWidth="2.8" strokeLinejoin="round" />
+            {/* rose pocket square and blazer button */}
+            <path d="M180 296 L186 286 L190 294 L196 287 L198 297 Z" fill="var(--rose)" stroke={OUT} strokeWidth="2" strokeLinejoin="round" />
+            <path d="M176 297 L202 297" stroke={OUT} strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="150" cy="318" r="3.6" fill="#6a6072" stroke={OUT} strokeWidth="1.5" />
 
             {/* Big head: face, hair, features tilt together */}
             <g className="head" style={headTilt}>
