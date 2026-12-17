@@ -32,7 +32,20 @@ export type Profile = {
 const API_URL = process.env.API_URL ?? "http://localhost:4000";
 
 export async function getProfile(): Promise<Profile> {
-  const res = await fetch(`${API_URL}/api/profile`, { next: { revalidate: 300 } });
+  // Always read the latest content, so a content change never meets an older saved copy
+  const res = await fetch(`${API_URL}/api/profile`, { cache: "no-store" });
   if (!res.ok) throw new Error(`Profile request failed with ${res.status}`);
-  return res.json();
+  const data = (await res.json()) as Partial<Profile>;
+  // Fill in any list the API didn't send, so the page never breaks on a missing field
+  return {
+    ...data,
+    notes: data.notes ?? [],
+    tools: data.tools ?? [],
+    jobs: data.jobs ?? [],
+    builds: data.builds ?? [],
+    projects: data.projects ?? [],
+    skills: data.skills ?? [],
+    certs: data.certs ?? [],
+    education: data.education ?? [],
+  } as Profile;
 }

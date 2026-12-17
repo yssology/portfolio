@@ -102,6 +102,7 @@ export default async function Home() {
               <h2 id="work-h">Selected work</h2>
               <p>Models, apps and dashboards I’ve built on the job, from healthcare marketing to electricity trading. The pictures are illustrations, not real data.</p>
             </div>
+            {featured && (
             <article className={featured.visual ? "feature with-visual" : "feature"}>
               <span className="tape" aria-hidden="true" />
               <div className="feature-text">
@@ -116,6 +117,7 @@ export default async function Home() {
                 </figure>
               )}
             </article>
+            )}
             <div className="stickers">
               {builds.map((b) => (
                 <article key={b.title} className="sticker">
