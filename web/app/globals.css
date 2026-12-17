@@ -117,12 +117,12 @@ ul, ol { margin: 0; padding: 0; }
 .me { position: relative; display: block; width: 100%; max-width: 460px; justify-self: center; aspect-ratio: 5 / 6; padding: 0; border: 2px solid var(--ink); border-radius: 999px 999px 36px 36px; background: var(--lilac); box-shadow: 8px 8px 0 var(--ink); cursor: pointer; overflow: visible; font: inherit; color: inherit; }
 .me-svg { position: absolute; inset: auto 0 0 0; width: 100%; height: auto; display: block; border-radius: 0 0 34px 34px; }
 .me-bubble { position: absolute; top: 12%; right: -6%; z-index: 2; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px 18px 4px 18px; padding: 8px 14px; font-weight: 700; font-size: 15px; transform: rotate(6deg); box-shadow: 3px 3px 0 var(--ink); }
-.me .head { transform-box: view-box; transform-origin: 150px 224px; transition: transform .35s ease-out; }
+.me .head { transform-box: view-box; transform-origin: 150px 238px; transition: transform .35s ease-out; }
 .me .hair-back { transform-box: view-box; transform-origin: 150px 60px; animation: sway 5s ease-in-out infinite alternate; }
 .me .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
 .me .eye:nth-child(2) { animation-delay: .02s; }
 .me .bob { animation: bob 2.6s ease-in-out infinite alternate; }
-.me .wave-arm { transform-box: view-box; transform-origin: 92px 312px; }
+.me .wave-arm { transform-box: view-box; transform-origin: 100px 302px; }
 .me .waving .wave-arm { animation: wiggle .32s ease-in-out 6 alternate; }
 .me .motion { opacity: 0; transition: opacity .2s ease; }
 .me .waving .motion { opacity: 1; }
