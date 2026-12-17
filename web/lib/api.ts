@@ -16,7 +16,6 @@ export type Profile = {
   role: string;
   intro: string;
   location: string;
-  notes: string[];
   tools: string[];
   email: string;
   links: { linkedin: string; github: string };
@@ -39,7 +38,6 @@ export async function getProfile(): Promise<Profile> {
   // Fill in any list the API didn't send, so the page never breaks on a missing field
   return {
     ...data,
-    notes: data.notes ?? [],
     tools: data.tools ?? [],
     jobs: data.jobs ?? [],
     builds: data.builds ?? [],

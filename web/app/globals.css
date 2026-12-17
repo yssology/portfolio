@@ -115,38 +115,36 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 
-/* Polaroid with notes (hero) */
+/* Lanyard ID card (hero) */
 .hero-tools li { background: var(--paper); }
-.snap { position: relative; margin: 0; width: 100%; max-width: 540px; aspect-ratio: 540 / 584; justify-self: center; }
-.snap-sheet { position: absolute; inset: 4% 2% 2% 4%; border: 2px solid var(--ink); border-radius: 20px; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; box-shadow: 8px 8px 0 var(--ink); transform: rotate(2.5deg); }
-.snap-photo-card { position: absolute; left: 18%; width: 50%; top: 9%; background: #fff; padding: 12px 12px 0; border-radius: 4px; box-shadow: 0 2px 0 rgba(59, 24, 40, .25), 0 22px 40px -18px rgba(59, 24, 40, .55); transform: rotate(-3deg); transition: transform .35s ease; animation: dropIn .7s cubic-bezier(.2, .9, .3, 1.15) .15s both; }
-.snap-photo-card:hover { transform: rotate(0deg) translateY(-4px); }
-.snap-photo { aspect-ratio: 1 / 1.1; overflow: hidden; border-radius: 2px; background: linear-gradient(160deg, var(--petal) 10%, var(--lilac) 90%); }
-@media (prefers-color-scheme: dark) { .snap-photo { background: linear-gradient(160deg, #ffd9e4 10%, #e9ddff 90%); } }
-.snap-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
-.snap-photo-card figcaption { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px 4px 18px; font: italic 600 16px/1 var(--sans); color: #3b1828; }
-.snap-heart { color: #d1376b; }
-.snap-tape { position: absolute; top: -14px; width: 74px; height: 26px; background: color-mix(in srgb, var(--butter) 88%, transparent); border-left: 2px dashed rgba(59, 24, 40, .14); border-right: 2px dashed rgba(59, 24, 40, .14); z-index: 1; }
-.snap-tape.left { left: -14px; transform: rotate(-32deg); }
-.snap-tape.right { right: -14px; transform: rotate(32deg); }
-.snap-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.snap-arrows path { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; animation: draw .6s ease-out var(--d) both; }
-.snap-notes { list-style: none; margin: 0; padding: 0; }
-.snap-note { position: absolute; max-width: 30%; font: italic 600 clamp(14px, 1.25vw, 17px)/1.35 var(--sans); color: var(--ink); animation: fade .4s ease var(--d) both; }
-.snap-note span { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 85%, transparent) 58%); padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.snap-note.n1 { top: 8%; right: 0; max-width: 28%; }
-.snap-note.n2 { top: 63%; right: 1%; max-width: 28%; }
-.snap-note.n3 { top: 77%; left: 3%; }
-@media (prefers-color-scheme: dark) { .snap-note span { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--rose) 45%, transparent) 58%); } }
-@keyframes dropIn { from { opacity: 0; transform: translateY(-24px) rotate(-9deg); } to { opacity: 1; transform: rotate(-3deg); } }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (max-width: 640px) {
-  .snap { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 24px 0 8px; }
-  .snap-sheet, .snap-arrows { display: none; }
-  .snap-photo-card { position: relative; left: auto; top: auto; width: 74%; }
-  .snap-notes { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .snap-note { position: static; max-width: none; text-align: center; }
-}
+.idwrap { position: relative; width: 100%; max-width: 370px; justify-self: center; padding-top: 96px; }
+.lanyard { position: absolute; top: -46px; left: 50%; width: 260px; height: 195px; transform: translateX(-50%); overflow: visible; }
+.lanyard .strap { stroke: var(--rose); stroke-width: 16; stroke-linecap: butt; fill: none; }
+.lanyard .strap-dots { stroke: #fff; stroke-opacity: .7; stroke-width: 2.4; stroke-dasharray: 1 7; stroke-linecap: round; fill: none; }
+.idswing { transform-origin: 50% -60px; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.idcard { position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 8px 8px 0 var(--ink); animation: swingIn 1.6s cubic-bezier(.25, .9, .3, 1) .1s both; transform-origin: 50% -60px; }
+.clip { position: absolute; top: -34px; left: 50%; width: 30px; height: 44px; margin-left: -15px; border: 3px solid #8d8aa0; border-radius: 10px 10px 6px 6px; background: linear-gradient(#e8e7ef, #c6c4d3); z-index: 2; }
+.idcard-top { position: relative; background: var(--rose); color: #fff; border-radius: 22px 22px 0 0; padding: 24px 22px 12px; text-align: center; }
+.slot { position: absolute; top: 10px; left: 50%; width: 54px; height: 9px; margin-left: -27px; border-radius: 999px; background: var(--blush); border: 2px solid var(--ink); }
+.idcard-brand { font: 400 26px/1 var(--display); letter-spacing: .08em; }
+@media (prefers-color-scheme: dark) { .idcard-top { color: #2a0f1c; } }
+.idcard-body { padding: 16px 24px 4px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.idphoto { width: 52%; aspect-ratio: 1 / 1.08; border-radius: 18px; overflow: hidden; border: 2px solid var(--ink); background: linear-gradient(160deg, #ffd9e4 10%, #e9ddff 90%); margin-bottom: 12px; }
+.idphoto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.idname { font-size: clamp(30px, 3vw, 38px); line-height: .95; }
+.idrole { font-weight: 700; color: var(--rose); margin-top: 4px; }
+.idmeta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin: 12px 0 4px; padding-top: 12px; border-top: 1.5px dashed var(--grid); }
+.idmeta div { display: flex; flex-direction: column; gap: 2px; }
+.idmeta dt { font-size: 12px; color: var(--mute); }
+.idmeta dd { margin: 0; font-weight: 700; font-size: 14px; }
+.idtools { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 4px; padding: 0; }
+.idtools li { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--lilac); border: 1.5px solid var(--ink); }
+.idcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 24px 18px; }
+.barcode { width: 120px; height: 28px; }
+.barcode rect { fill: var(--ink); }
+.idno { font-weight: 700; font-size: 12px; letter-spacing: .08em; color: var(--mute); }
+@keyframes swingIn { 0% { transform: rotate(14deg); opacity: 0; } 12% { opacity: 1; } 35% { transform: rotate(-8deg); } 58% { transform: rotate(4deg); } 78% { transform: rotate(-1.5deg); } 100% { transform: rotate(0); } }
+@media (max-width: 640px) { .idwrap { max-width: 320px; padding-top: 100px; } .lanyard { width: 240px; height: 180px; top: -30px; } }
 
 /* Featured work card with the lookalike map */
 .feature.with-visual { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }

@@ -1,7 +1,7 @@
 import ContactForm from "@/components/ContactForm";
 import { Flower, Heart, Rosette, Sparkle } from "@/components/Ornaments";
 import LookalikeMap from "@/components/LookalikeMap";
-import Polaroid from "@/components/Polaroid";
+import IdCard from "@/components/IdCard";
 import WorkVisual from "@/components/WorkVisual";
 import { getProfile } from "@/lib/api";
 
@@ -58,7 +58,7 @@ export default async function Home() {
               <p className="where">Based in {p.location}</p>
             </div>
 
-            <Polaroid name={p.name} nickname="Yssa" city={p.location.split(",")[0]} notes={p.notes} />
+            <IdCard name={p.name} nickname="Yssa" role={p.jobs.find((j) => j.current)?.role ?? "Data Analyst"} location={p.location} tools={p.tools} />
           </div>
         </section>
 
