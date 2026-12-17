@@ -2,6 +2,7 @@ import Avatar from "@/components/Avatar";
 import ContactForm from "@/components/ContactForm";
 import { Flower, Heart, Rosette, Sparkle } from "@/components/Ornaments";
 import LookalikeMap from "@/components/LookalikeMap";
+import WorkVisual from "@/components/WorkVisual";
 import { getProfile } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
@@ -94,7 +95,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="head">
               <h2 id="work-h">Selected work</h2>
-              <p>Models, apps and dashboards I’ve built on the job, from healthcare marketing to electricity trading.</p>
+              <p>Models, apps and dashboards I’ve built on the job, from healthcare marketing to electricity trading. The pictures are illustrations, not real data.</p>
             </div>
             <article className={featured.visual ? "feature with-visual" : "feature"}>
               <span className="tape" aria-hidden="true" />
@@ -113,6 +114,7 @@ export default async function Home() {
             <div className="stickers">
               {builds.map((b) => (
                 <article key={b.title} className="sticker">
+                  {b.visual && b.visual !== "lookalike" && <WorkVisual kind={b.visual} />}
                   <p className="meta">{b.where}</p>
                   <h3>{b.title}</h3>
                   <p>{b.text}</p>

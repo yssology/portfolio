@@ -11,7 +11,7 @@ export type Job = {
   tools?: string[];
 };
 
-export type Build = { title: string; where: string; text: string; featured?: boolean; visual?: "lookalike" };
+export type Build = { title: string; where: string; text: string; featured?: boolean; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
 
@@ -111,31 +111,37 @@ export const profile: Profile = {
       text: "A molecule-level model that finds doctors who resemble current prescribers of a molecule, helping brands reach likely new prescribers. The AIDE Lookalike App puts it in teams’ hands as a self-serve way to build high-value HCP audiences.",
     },
     {
+      visual: "themes",
       title: "Medical Theme Preference Model",
       where: "Docquity, 2026",
       text: "Groups HCPs across six Southeast Asian markets by the medical content themes they engage with, giving each one a quarterly theme preference for content targeting. Refined over four versions.",
     },
     {
+      visual: "pillars",
       title: "Integrated Pillar Scores dashboard",
       where: "Docquity, 2026",
       text: "Brings campaign performance across pillars into one view.",
     },
     {
+      visual: "forecast",
       title: "WESM price forecasting tool",
       where: "Primelectric Holdings, 2025–2026",
       text: "Machine learning models that forecast hourly prices on the Philippine Wholesale Electricity Spot Market, served through a RESTful API and fed by automated pipelines so forecasts refresh in real time and plug into the trading team’s planning.",
     },
     {
+      visual: "trading",
       title: "Energy trading, rates and statistics dashboards",
       where: "MORE Power and NEPC, 2024–2025",
       text: "Real-time trading dashboards for two distribution utilities, MORE Power and Negros Electric and Power Corporation, plus MORE’s rates and statistics dashboards.",
     },
     {
+      visual: "plantmap",
       title: "Power plant map",
       where: "MORE Power, QGIS",
       text: "An interactive map of independent power producers. Click a plant to see its name, the utilities it serves and its average generation cost.",
     },
     {
+      visual: "tracker",
       title: "Task tracker and automation scripts",
       where: "MORE Power and Primelectric",
       text: "A task tracker app for the department and Python scripts that replaced repetitive manual reporting steps.",
