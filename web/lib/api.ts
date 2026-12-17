@@ -8,7 +8,7 @@ export type Job = {
   points: string[];
   tools?: string[];
 };
-export type Build = { title: string; where: string; text: string; featured?: boolean };
+export type Build = { title: string; where: string; text: string; featured?: boolean; visual?: "lookalike" };
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
 export type Profile = {

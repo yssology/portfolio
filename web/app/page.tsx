@@ -1,3 +1,4 @@
+import Avatar from "@/components/Avatar";
 import ContactForm from "@/components/ContactForm";
 import { Flower, Heart, Rosette, Sparkle } from "@/components/Ornaments";
 import LookalikeMap from "@/components/LookalikeMap";
@@ -51,13 +52,7 @@ export default async function Home() {
               <p className="where">Based in {p.location}</p>
             </div>
 
-            <figure className="note-card" aria-labelledby="curve-title">
-              <span className="tape" aria-hidden="true" />
-              <h2 id="curve-title">Finding the next prescribers</h2>
-              <p>At Docquity I built a lookalike model that starts from doctors who already prescribe a molecule and finds others who resemble them, so brands can reach likely new prescribers.</p>
-              <LookalikeMap />
-              <figcaption>Illustrative map, not real doctor data.</figcaption>
-            </figure>
+            <Avatar />
           </div>
         </section>
 
@@ -101,11 +96,19 @@ export default async function Home() {
               <h2 id="work-h">Selected work</h2>
               <p>Models, apps and dashboards I’ve built on the job, from healthcare marketing to electricity trading.</p>
             </div>
-            <article className="feature">
+            <article className={featured.visual ? "feature with-visual" : "feature"}>
               <span className="tape" aria-hidden="true" />
-              <p className="meta">{featured.where}</p>
-              <h3>{featured.title}</h3>
-              <p>{featured.text}</p>
+              <div className="feature-text">
+                <p className="meta">{featured.where}</p>
+                <h3>{featured.title}</h3>
+                <p>{featured.text}</p>
+              </div>
+              {featured.visual === "lookalike" && (
+                <figure className="feature-map">
+                  <LookalikeMap />
+                  <figcaption>Illustrative map, not real doctor data.</figcaption>
+                </figure>
+              )}
             </article>
             <div className="stickers">
               {builds.map((b) => (

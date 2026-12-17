@@ -11,7 +11,7 @@ export type Job = {
   tools?: string[];
 };
 
-export type Build = { title: string; where: string; text: string; featured?: boolean };
+export type Build = { title: string; where: string; text: string; featured?: boolean; visual?: "lookalike" };
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
 
@@ -105,6 +105,7 @@ export const profile: Profile = {
   builds: [
     {
       featured: true,
+      visual: "lookalike",
       title: "HCP lookalike model and AIDE Lookalike App",
       where: "Docquity, 2026",
       text: "A molecule-level model that finds doctors who resemble current prescribers of a molecule, helping brands reach likely new prescribers. The AIDE Lookalike App puts it in teams’ hands as a self-serve way to build high-value HCP audiences.",

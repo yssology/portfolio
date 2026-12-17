@@ -112,6 +112,35 @@ ul, ol { margin: 0; padding: 0; }
   .spark.s1 { left: 82%; top: 4%; } .spark.s2 { left: 90%; top: 12%; }
 }
 
+
+/* Cartoon of Yssa (hero) */
+.me { position: relative; display: block; width: 100%; max-width: 460px; justify-self: center; aspect-ratio: 5 / 6; padding: 0; border: 2px solid var(--ink); border-radius: 999px 999px 36px 36px; background: var(--lilac); box-shadow: 8px 8px 0 var(--ink); cursor: pointer; overflow: visible; font: inherit; color: inherit; }
+.me-svg { position: absolute; inset: auto 0 0 0; width: 100%; height: auto; display: block; border-radius: 0 0 34px 34px; }
+.me-bubble { position: absolute; top: 12%; right: -6%; z-index: 2; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px 18px 4px 18px; padding: 8px 14px; font-weight: 700; font-size: 15px; transform: rotate(6deg); box-shadow: 3px 3px 0 var(--ink); }
+.me .head { transform-box: view-box; transform-origin: 150px 224px; transition: transform .35s ease-out; }
+.me .hair-back { transform-box: view-box; transform-origin: 150px 60px; animation: sway 5s ease-in-out infinite alternate; }
+.me .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+.me .eye:nth-child(2) { animation-delay: .02s; }
+.me .bob { animation: bob 2.6s ease-in-out infinite alternate; }
+.me .wave-arm { transform-box: view-box; transform-origin: 92px 312px; }
+.me .waving .wave-arm { animation: wiggle .32s ease-in-out 6 alternate; }
+.me .motion { opacity: 0; transition: opacity .2s ease; }
+.me .waving .motion { opacity: 1; }
+.pop-heart { position: absolute; bottom: 52%; color: var(--rose); pointer-events: none; animation: floatUp 1.4s ease-out both; }
+@keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes wiggle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-160px) scale(1.1) rotate(12deg); } }
+@media (max-width: 900px) { .me { max-width: 340px; } .me-bubble { right: -2%; } }
+
+/* Featured work card with the lookalike map */
+.feature.with-visual { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+.feature-map { margin: 0; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; border: 2px solid var(--ink); border-radius: 20px; padding: 12px 14px; color: var(--ink); }
+.feature-map figcaption { font: italic 400 13px/1.3 var(--sans); color: var(--mute); margin-top: 4px; }
+.feature-map .lk-box { height: clamp(240px, 26vw, 320px); }
+@media (max-width: 860px) { .feature.with-visual { grid-template-columns: minmax(0, 1fr); } }
+
 /* Bands */
 .band { padding-block: clamp(56px, 8vw, 104px); }
 .band.blush { background: var(--blush); }
@@ -152,7 +181,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Selected work */
 .feature { position: relative; background: var(--rose); color: #fff; border-radius: 28px; padding: clamp(28px, 4vw, 48px); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); margin-bottom: clamp(28px, 4vw, 40px); }
-.feature h3 { font-size: clamp(38px, 5vw, 60px); max-width: 18ch; margin: 6px 0 14px; }
+.feature h3 { font-size: clamp(38px, 5vw, 60px); max-width: 20ch; margin: 6px 0 14px; }
 .feature p { max-width: 62ch; }
 .feature .meta { font-weight: 800; font-size: 15px; }
 @media (prefers-color-scheme: dark) { .feature { color: #2a0f1c; } }
