@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Hand-drawn chibi sticker of Yssa. She bobs, blinks and her hair sways on her own,
-// her eyes and head follow the pointer, and she waves (with hearts) on load and on tap.
+// her eyes and head follow the pointer, and she does a happy hop (with hearts) on load and on tap.
 
 const SKIN = "#fde5d6";
 const SKIN_SHADE = "#f3c9b4";
@@ -15,21 +15,21 @@ const SHINE = "#6e5a5c";
 export default function Avatar() {
   const wrap = useRef<HTMLButtonElement>(null);
   const [look, setLook] = useState({ x: 0, y: 0 });
-  const [waving, setWaving] = useState(false);
+  const [happy, setHappy] = useState(false);
   const [hearts, setHearts] = useState<{ id: number; left: number; delay: number }[]>([]);
 
-  const wave = useCallback(() => {
-    setWaving(false);
-    requestAnimationFrame(() => setWaving(true));
+  const cheer = useCallback(() => {
+    setHappy(false);
+    requestAnimationFrame(() => setHappy(true));
     const now = Date.now();
     const burst = Array.from({ length: 6 }, (_, i) => ({ id: now + i, left: 20 + Math.random() * 60, delay: i * 0.08 }));
     setHearts((h) => [...h, ...burst]);
     setTimeout(() => setHearts((h) => h.filter((x) => x.id < now)), 1800);
   }, []);
 
-  // Wave hello once when she first appears
+  // Hop hello once when she first appears
   useEffect(() => {
-    const t = setTimeout(() => setWaving(true), 600);
+    const t = setTimeout(() => setHappy(true), 600);
     return () => clearTimeout(t);
   }, []);
 
@@ -73,9 +73,9 @@ export default function Avatar() {
   );
 
   return (
-    <button ref={wrap} type="button" className="me" onClick={wave} aria-label="Chibi sticker of Yssa waving. Tap to make her wave.">
+    <button ref={wrap} type="button" className="me" onClick={cheer} aria-label="Chibi sticker of Yssa. Tap her for hearts.">
       <span className="me-bubble" aria-hidden="true">Hi! Tap me</span>
-      <svg viewBox="0 0 300 340" className={waving ? "me-svg waving" : "me-svg"} onAnimationEnd={(e) => { if ((e.target as Element).classList.contains("wave-arm")) setWaving(false); }} aria-hidden="true">
+      <svg viewBox="0 0 300 340" className={happy ? "me-svg happy" : "me-svg"} onAnimationEnd={(e) => { if ((e.target as Element).classList.contains("hop")) setHappy(false); }} aria-hidden="true">
         <defs>
           <linearGradient id="hairGrad" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="304">
             <stop offset="0" stopColor="#231a1c" />
@@ -104,6 +104,7 @@ export default function Avatar() {
         <circle cx="150" cy="176" r="126" fill="var(--petal)" />
 
         <g className="bob">
+          <g className="hop">
           <g filter="url(#sticker)">
             {/* Back hair: round volume, choppy ends at the shoulders */}
             <g className="hair-back">
@@ -151,8 +152,8 @@ export default function Avatar() {
               <path d="M210 150 C220 186 222 224 226 258 C228 274 230 288 232 300 L218 304 L210 290 L200 302 L194 284 C198 254 200 222 198 190 C198 174 200 160 204 150 Z" fill="url(#hairGrad)" stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
 
               {/* hair crown with centre part and chunky pointed clumps over the forehead */}
-              <path d="M150 58 C112 56 80 76 70 114 C64 138 66 160 72 180 L82 160 L88 176 L96 150 L106 166 L112 140 L124 152 C128 124 138 98 150 84 Z" fill="url(#hairGrad)" stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
-              <path d="M150 58 C188 56 220 76 230 114 C236 138 234 160 228 180 L218 160 L212 176 L204 150 L194 166 L188 140 L176 152 C172 124 162 98 150 84 Z" fill="url(#hairGrad)" stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
+              <path d="M150 58 C112 56 80 76 70 114 C64 138 66 160 72 180 L82 158 L88 172 L96 150 L104 162 L114 144 L124 156 L132 138 L142 150 C145 126 148 104 150 86 Z" fill="url(#hairGrad)" stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
+              <path d="M150 58 C188 56 220 76 230 114 C236 138 234 160 228 180 L218 158 L212 172 L204 150 L196 162 L186 144 L176 156 L168 138 L158 150 C155 126 152 104 150 86 Z" fill="url(#hairGrad)" stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
               <path d="M150 60 L150 86" stroke={OUT} strokeWidth="2.6" strokeLinecap="round" />
               {/* a little flyaway strand on top */}
               <path d="M146 58 C142 44 150 34 162 38" fill="none" stroke={OUT} strokeWidth="3.2" strokeLinecap="round" />
@@ -161,36 +162,7 @@ export default function Avatar() {
               <ellipse cx="196" cy="96" rx="6" ry="13" transform="rotate(-38 196 96)" fill={SHINE} />
               <ellipse cx="128" cy="80" rx="4" ry="8" transform="rotate(60 128 80)" fill={SHINE} />
             </g>
-
-            {/* Waving arm (her right): comes out of the short sleeve, hand raised beside her face */}
-            <g className="wave-arm">
-              <g stroke={OUT} strokeLinecap="round">
-                <line x1="102" y1="302" x2="72" y2="266" strokeWidth="24" />
-                <line x1="58" y1="246" x2="48" y2="224" strokeWidth="16" />
-                <line x1="65" y1="242" x2="62" y2="218" strokeWidth="16" />
-                <line x1="73" y1="243" x2="77" y2="220" strokeWidth="16" />
-                <line x1="80" y1="250" x2="91" y2="233" strokeWidth="16" />
-                <line x1="80" y1="262" x2="96" y2="260" strokeWidth="17" />
-                <circle cx="70" cy="256" r="19" fill={OUT} strokeWidth="0" />
-              </g>
-              <g stroke={SKIN} strokeLinecap="round">
-                <line x1="102" y1="302" x2="72" y2="266" strokeWidth="17" />
-                <line x1="58" y1="246" x2="48" y2="224" strokeWidth="9.5" />
-                <line x1="65" y1="242" x2="62" y2="218" strokeWidth="9.5" />
-                <line x1="73" y1="243" x2="77" y2="220" strokeWidth="9.5" />
-                <line x1="80" y1="250" x2="91" y2="233" strokeWidth="9.5" />
-                <line x1="80" y1="262" x2="96" y2="260" strokeWidth="10.5" />
-                <circle cx="70" cy="256" r="15.5" fill={SKIN} strokeWidth="0" />
-              </g>
-            </g>
-            {/* short sleeve covering the top of the arm */}
-            <path d="M120 268 C104 270 92 280 86 294 C92 304 102 310 112 313 C115 300 118 284 120 268 Z" fill={SHIRT} stroke={OUT} strokeWidth={OW} strokeLinejoin="round" />
           </g>
-
-          {/* little motion marks while waving */}
-          <g className="motion" fill="none" stroke={OUT} strokeWidth="3" strokeLinecap="round">
-            <path d="M34 226 Q28 240 34 254" />
-            <path d="M22 232 Q16 244 22 258" />
           </g>
         </g>
       </svg>

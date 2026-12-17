@@ -122,15 +122,13 @@ ul, ol { margin: 0; padding: 0; }
 .me .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
 .me .eye:nth-child(2) { animation-delay: .02s; }
 .me .bob { animation: bob 2.6s ease-in-out infinite alternate; }
-.me .wave-arm { transform-box: view-box; transform-origin: 100px 302px; }
-.me .waving .wave-arm { animation: wiggle .32s ease-in-out 6 alternate; }
-.me .motion { opacity: 0; transition: opacity .2s ease; }
-.me .waving .motion { opacity: 1; }
+.me .hop { transform-box: view-box; transform-origin: 150px 330px; }
+.me .happy .hop { animation: hop .5s cubic-bezier(.3, .7, .4, 1) 2; }
 .pop-heart { position: absolute; bottom: 52%; color: var(--rose); pointer-events: none; animation: floatUp 1.4s ease-out both; }
 @keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
 @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
-@keyframes wiggle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(0) scale(1.04, .95); } 55% { transform: translateY(-14px) scale(.98, 1.03); } }
 @keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-160px) scale(1.1) rotate(12deg); } }
 @media (max-width: 900px) { .me { max-width: 340px; } .me-bubble { right: -2%; } }
 
