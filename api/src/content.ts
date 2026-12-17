@@ -104,9 +104,10 @@ export const profile: Profile = {
   ],
   builds: [
     {
+      featured: true,
       title: "HCP lookalike model and AIDE Lookalike App",
       where: "Docquity, 2026",
-      text: "A molecule-level model that finds doctors who resemble current prescribers of a molecule, and a self-serve app that lets teams build high-value HCP audiences from it.",
+      text: "A molecule-level model that finds doctors who resemble current prescribers of a molecule, helping brands reach likely new prescribers. The AIDE Lookalike App puts it in teams’ hands as a self-serve way to build high-value HCP audiences.",
     },
     {
       title: "Medical Theme Preference Model",
@@ -119,7 +120,6 @@ export const profile: Profile = {
       text: "Brings campaign performance across pillars into one view.",
     },
     {
-      featured: true,
       title: "WESM price forecasting tool",
       where: "Primelectric Holdings, 2025–2026",
       text: "Machine learning models that forecast hourly prices on the Philippine Wholesale Electricity Spot Market, served through a RESTful API and fed by automated pipelines so forecasts refresh in real time and plug into the trading team’s planning.",

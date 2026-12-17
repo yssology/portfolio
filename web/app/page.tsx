@@ -1,6 +1,6 @@
 import ContactForm from "@/components/ContactForm";
 import { Flower, Heart, Rosette, Sparkle } from "@/components/Ornaments";
-import PriceRibbon from "@/components/PriceRibbon";
+import LookalikeMap from "@/components/LookalikeMap";
 import { getProfile } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
@@ -53,10 +53,10 @@ export default async function Home() {
 
             <figure className="note-card" aria-labelledby="curve-title">
               <span className="tape" aria-hidden="true" />
-              <h2 id="curve-title">A day in the spot market</h2>
-              <p>Hourly electricity prices swing with demand, solar output and plant outages. My WESM forecasting tool learned that shape to support the trading team’s planning.</p>
-              <PriceRibbon />
-              <figcaption>Illustrative curve, not real market data.</figcaption>
+              <h2 id="curve-title">Finding the next prescribers</h2>
+              <p>At Docquity I built a lookalike model that starts from doctors who already prescribe a molecule and finds others who resemble them, so brands can reach likely new prescribers.</p>
+              <LookalikeMap />
+              <figcaption>Illustrative map, not real doctor data.</figcaption>
             </figure>
           </div>
         </section>
