@@ -17,7 +17,7 @@ export default async function Home() {
       <header className="top">
         <div className="wrap top-in">
           <a href="#" className="mark" aria-label={`${p.name}, back to top`}>
-            <Sparkle size={16} /> {first}
+            <Sparkle size={16} /> Yssa
           </a>
           <nav aria-label="Sections">
             <a href="#experience">Experience</a>
