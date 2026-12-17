@@ -20,6 +20,8 @@ export type Profile = {
   role: string;
   intro: string;
   location: string;
+  notes: string[];
+  tools: string[];
   email: string;
   links: { linkedin: string; github: string };
   jobs: Job[];
@@ -37,6 +39,10 @@ export const profile: Profile = {
   intro:
     "I’m a data analyst at Docquity, a professional network for doctors in Southeast Asia, where I build models and tools that help pharma brands reach the right doctors with the right content. Before that I spent two years in the Visayas electricity market, forecasting spot prices and building real-time trading dashboards.",
   location: "Makati, Philippines",
+  // Hand-written notes around the hero polaroid (up to three are shown)
+  notes: ["builds HCP lookalike models", "forecasted electricity prices", "Python + SQL every day"],
+  // Tags under the intro
+  tools: ["Python", "SQL", "Machine learning", "PostgreSQL", "Redshift", "Next.js", "Tableau"],
   email: "alyssaalexandralee@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/alyssaalexandralee/",

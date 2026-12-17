@@ -115,24 +115,38 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 
-/* Cartoon of Yssa (hero) */
-.me { position: relative; display: block; width: 100%; max-width: 460px; justify-self: center; aspect-ratio: 5 / 6; padding: 0; border: 2px solid var(--ink); border-radius: 999px 999px 36px 36px; background: var(--lilac); box-shadow: 8px 8px 0 var(--ink); cursor: pointer; overflow: visible; font: inherit; color: inherit; }
-.me-svg { position: absolute; inset: auto 0 0 0; width: 100%; height: auto; display: block; border-radius: 0 0 34px 34px; }
-.me-bubble { position: absolute; top: 12%; right: -6%; z-index: 2; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px 18px 4px 18px; padding: 8px 14px; font-weight: 700; font-size: 15px; transform: rotate(6deg); box-shadow: 3px 3px 0 var(--ink); }
-.me .head { transform-box: view-box; transform-origin: 150px 238px; transition: transform .35s ease-out; }
-.me .hair-back { transform-box: view-box; transform-origin: 150px 60px; animation: sway 5s ease-in-out infinite alternate; }
-.me .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
-.me .eye:nth-child(2) { animation-delay: .02s; }
-.me .bob { animation: bob 2.6s ease-in-out infinite alternate; }
-.me .hop { transform-box: view-box; transform-origin: 150px 330px; }
-.me .happy .hop { animation: hop .5s cubic-bezier(.3, .7, .4, 1) 2; }
-.pop-heart { position: absolute; bottom: 52%; color: var(--rose); pointer-events: none; animation: floatUp 1.4s ease-out both; }
-@keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
-@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
-@keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(0) scale(1.04, .95); } 55% { transform: translateY(-14px) scale(.98, 1.03); } }
-@keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-160px) scale(1.1) rotate(12deg); } }
-@media (max-width: 900px) { .me { max-width: 340px; } .me-bubble { right: -2%; } }
+/* Polaroid with notes (hero) */
+.hero-tools li { background: var(--paper); }
+.snap { position: relative; margin: 0; width: 100%; max-width: 540px; aspect-ratio: 540 / 584; justify-self: center; }
+.snap-sheet { position: absolute; inset: 4% 2% 2% 4%; border: 2px solid var(--ink); border-radius: 20px; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; box-shadow: 8px 8px 0 var(--ink); transform: rotate(2.5deg); }
+.snap-photo-card { position: absolute; left: 18%; width: 50%; top: 9%; background: #fff; padding: 12px 12px 0; border-radius: 4px; box-shadow: 0 2px 0 rgba(59, 24, 40, .25), 0 22px 40px -18px rgba(59, 24, 40, .55); transform: rotate(-3deg); transition: transform .35s ease; animation: dropIn .7s cubic-bezier(.2, .9, .3, 1.15) .15s both; }
+.snap-photo-card:hover { transform: rotate(0deg) translateY(-4px); }
+.snap-photo { aspect-ratio: 1 / 1.1; overflow: hidden; border-radius: 2px; background: linear-gradient(160deg, var(--petal) 10%, var(--lilac) 90%); }
+@media (prefers-color-scheme: dark) { .snap-photo { background: linear-gradient(160deg, #ffd9e4 10%, #e9ddff 90%); } }
+.snap-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.snap-photo-card figcaption { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px 4px 18px; font: italic 600 16px/1 var(--sans); color: #3b1828; }
+.snap-heart { color: #d1376b; }
+.snap-tape { position: absolute; top: -14px; width: 74px; height: 26px; background: color-mix(in srgb, var(--butter) 88%, transparent); border-left: 2px dashed rgba(59, 24, 40, .14); border-right: 2px dashed rgba(59, 24, 40, .14); z-index: 1; }
+.snap-tape.left { left: -14px; transform: rotate(-32deg); }
+.snap-tape.right { right: -14px; transform: rotate(32deg); }
+.snap-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.snap-arrows path { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; animation: draw .6s ease-out var(--d) both; }
+.snap-notes { list-style: none; margin: 0; padding: 0; }
+.snap-note { position: absolute; max-width: 30%; font: italic 600 clamp(14px, 1.25vw, 17px)/1.35 var(--sans); color: var(--ink); animation: fade .4s ease var(--d) both; }
+.snap-note span { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 85%, transparent) 58%); padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.snap-note.n1 { top: 8%; right: 0; max-width: 28%; }
+.snap-note.n2 { top: 63%; right: 1%; max-width: 28%; }
+.snap-note.n3 { top: 77%; left: 3%; }
+@media (prefers-color-scheme: dark) { .snap-note span { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--rose) 45%, transparent) 58%); } }
+@keyframes dropIn { from { opacity: 0; transform: translateY(-24px) rotate(-9deg); } to { opacity: 1; transform: rotate(-3deg); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 640px) {
+  .snap { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 24px 0 8px; }
+  .snap-sheet, .snap-arrows { display: none; }
+  .snap-photo-card { position: relative; left: auto; top: auto; width: 74%; }
+  .snap-notes { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .snap-note { position: static; max-width: none; text-align: center; }
+}
 
 /* Featured work card with the lookalike map */
 .feature.with-visual { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }

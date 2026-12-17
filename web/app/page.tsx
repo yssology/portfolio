@@ -1,7 +1,7 @@
-import Avatar from "@/components/Avatar";
 import ContactForm from "@/components/ContactForm";
 import { Flower, Heart, Rosette, Sparkle } from "@/components/Ornaments";
 import LookalikeMap from "@/components/LookalikeMap";
+import Polaroid from "@/components/Polaroid";
 import WorkVisual from "@/components/WorkVisual";
 import { getProfile } from "@/lib/api";
 
@@ -45,6 +45,11 @@ export default async function Home() {
               </h1>
               <p className="role">{p.role}</p>
               <p className="lede">{p.intro}</p>
+              <ul className="chips hero-tools" aria-label="Tools I work with">
+                {p.tools.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
               <div className="cta">
                 <a className="pill solid" href="#contact">Get in touch</a>
                 <a className="pill ghost" href={p.links.linkedin}>LinkedIn</a>
@@ -53,7 +58,7 @@ export default async function Home() {
               <p className="where">Based in {p.location}</p>
             </div>
 
-            <Avatar />
+            <Polaroid name={p.name} nickname="Yssa" city={p.location.split(",")[0]} notes={p.notes} />
           </div>
         </section>
 

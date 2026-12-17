@@ -16,6 +16,8 @@ export type Profile = {
   role: string;
   intro: string;
   location: string;
+  notes: string[];
+  tools: string[];
   email: string;
   links: { linkedin: string; github: string };
   jobs: Job[];
