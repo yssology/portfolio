@@ -33,8 +33,8 @@ export async function saveMessage(msg: ContactMessage, ip: string) {
   if (saveToFile) {
     await mkdir(dirname(file), { recursive: true });
     await appendFile(file, JSON.stringify(record) + "\n", "utf8");
-  } else if (!mailer) {
-    // No disk and no email set up: keep the message in the deployment's logs
+  } else {
+    // No disk on Vercel: keep a copy in the deployment's logs, so no message is lost if email fails
     console.log("contact message", JSON.stringify(record));
   }
 

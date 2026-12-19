@@ -8,7 +8,7 @@ export type Job = {
   points: string[];
   tools?: string[];
 };
-export type Build = { title: string; where: string; area: "Healthcare" | "Energy"; text: string; featured?: boolean; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
+export type Build = { title: string; where: string; area: "Healthcare" | "Energy"; text: string; featured?: boolean; slug?: string; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
 export type ResumeJob = { role: string; org: string; place: string; when: string; about: string; points: string[] };
@@ -22,6 +22,20 @@ export type Resume = {
   certs: string[];
 };
 
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  summary: string;
+  where: string;
+  when: string;
+  myRole: string;
+  tools: string[];
+  visual: "lookalike" | "forecast";
+  problem: string;
+  approach: string[];
+  result: string[];
+};
+
 export type Profile = {
   name: string;
   role: string;
@@ -33,6 +47,7 @@ export type Profile = {
   links: { linkedin: string; github: string };
   jobs: Job[];
   builds: Build[];
+  cases: CaseStudy[];
   projects: Project[];
   skills: { group: string; items: string[] }[];
   award: { title: string; event: string; text: string };
@@ -55,6 +70,7 @@ export async function getProfile(): Promise<Profile> {
     impact: data.impact ?? [],
     jobs: data.jobs ?? [],
     builds: data.builds ?? [],
+    cases: data.cases ?? [],
     projects: data.projects ?? [],
     skills: data.skills ?? [],
     certs: data.certs ?? [],

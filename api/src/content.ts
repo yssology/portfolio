@@ -11,7 +11,7 @@ export type Job = {
   tools?: string[];
 };
 
-export type Build = { title: string; where: string; area: "Healthcare" | "Energy"; text: string; featured?: boolean; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
+export type Build = { title: string; where: string; area: "Healthcare" | "Energy"; text: string; featured?: boolean; slug?: string; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
 
@@ -26,6 +26,20 @@ export type Resume = {
   certs: string[];
 };
 
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  summary: string;
+  where: string;
+  when: string;
+  myRole: string;
+  tools: string[];
+  visual: "lookalike" | "forecast";
+  problem: string;
+  approach: string[];
+  result: string[];
+};
+
 export type Profile = {
   name: string;
   role: string;
@@ -37,6 +51,7 @@ export type Profile = {
   links: { linkedin: string; github: string };
   jobs: Job[];
   builds: Build[];
+  cases: CaseStudy[];
   projects: Project[];
   skills: { group: string; items: string[] }[];
   award: { title: string; event: string; text: string };
@@ -49,7 +64,7 @@ export const profile: Profile = {
   name: "Alyssa Alexandra Lee",
   role: "Data analyst working in Python, SQL and machine learning",
   intro:
-    "I’m a data analyst at Docquity, a professional network for doctors in Southeast Asia, where I build models and tools that help pharma brands reach the right doctors with the right content. Before that I spent two years in the Visayas electricity market, forecasting spot prices and building real-time trading dashboards.",
+    "I build models and tools that help pharma brands reach the right doctors across Southeast Asia. Before that, I forecast spot prices and built live trading dashboards in the Visayas electricity market.",
   location: "Makati, Philippines",
   // Tags under the intro
   tools: ["Python", "SQL", "Machine learning", "PostgreSQL", "Redshift", "Next.js", "Tableau"],
@@ -127,6 +142,7 @@ export const profile: Profile = {
   builds: [
     {
       featured: true,
+      slug: "hcp-lookalike",
       visual: "lookalike",
       title: "HCP lookalike model and AIDE Lookalike App",
       area: "Healthcare",
@@ -149,6 +165,7 @@ export const profile: Profile = {
     },
     {
       visual: "forecast",
+      slug: "wesm-forecasting",
       title: "WESM price forecasting tool",
       area: "Energy",
       where: "Primelectric Holdings, 2025–2026",
@@ -174,6 +191,54 @@ export const profile: Profile = {
       area: "Energy",
       where: "MORE Power and Primelectric",
       text: "A task tracker app for the department and Python scripts that replaced repetitive manual reporting steps.",
+    },
+  ],
+  // Case studies at /work/<slug>. Facts only: add measured results when you have them.
+  cases: [
+    {
+      slug: "hcp-lookalike",
+      title: "Finding the right doctors for pharma campaigns",
+      summary: "A lookalike model and app that turn a small group of survey respondents into a ranked audience of similar doctors, across 21 therapy areas and 5 countries.",
+      where: "Docquity",
+      when: "2026",
+      myRole: "Data analyst: built the model, the weekly refresh and the AIDE Lookalike App",
+      tools: ["Python", "SQL", "Amazon Redshift", "CatBoost"],
+      visual: "lookalike",
+      problem:
+        "Pharma brands run surveys of doctors on Docquity, but a survey only tells them about the doctors who answer it. Brands wanted to reach more doctors like those respondents, without guessing who they are.",
+      approach: [
+        "Used each therapy area’s survey respondents as the seed: the doctors whose behaviour the model should learn from.",
+        "Built features from how doctors engage on Docquity and from their profile data, pulled from Amazon Redshift.",
+        "Trained a CatBoost model that scores every eligible doctor in the 500K+ network on how closely they resemble the seed group.",
+        "Set up a weekly refresh that ranks lookalike doctors for each of 21 therapy areas.",
+        "Packaged it as the AIDE Lookalike App, which turns a brand’s HCP survey into a lookalike list for a campaign.",
+      ],
+      result: [
+        "Brands get a ranked audience of doctors for each therapy area, built from their own survey results.",
+        "Audiences stay current with a weekly refresh across 21 therapy areas.",
+        "The app has been used on campaigns in 5 countries.",
+      ],
+    },
+    {
+      slug: "wesm-forecasting",
+      title: "Forecasting electricity spot prices",
+      summary: "A price forecasting tool for the Philippine Wholesale Electricity Spot Market, with machine learning models served through an API and fed by automated data pipelines.",
+      where: "Primelectric Holdings",
+      when: "2025–2026",
+      myRole: "Energy data scientist: led development of the tool",
+      tools: ["Python", "Machine learning", "REST API", "Data pipelines"],
+      visual: "forecast",
+      problem:
+        "Prices on the Wholesale Electricity Spot Market (WESM) change hour by hour, and the trading team plans around them. It needed price forecasts that stay up to date as the market moves.",
+      approach: [
+        "Led development of machine learning models that forecast hourly WESM prices.",
+        "Built automated pipelines that collect market data and feed it to the models, so forecasts refresh as new data arrives.",
+        "Served the forecasts through a REST API, so other tools and dashboards can use them.",
+      ],
+      result: [
+        "Forecasts refresh automatically as new market data arrives.",
+        "The trading team and other tools can pull the latest forecasts through the API for their planning.",
+      ],
     },
   ],
   projects: [

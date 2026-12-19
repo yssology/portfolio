@@ -51,7 +51,7 @@ export function TiltPortrait({ name, city, timeZone }: { name: string; city: str
   return (
     <figure className="portrait" onPointerMove={onMove} onPointerLeave={onLeave} style={{ margin: 0 }}>
       <div className="portrait-card" ref={card}>
-        <Image src="/yssa-portrait.webp" alt={`Portrait of ${name}`} width={783} height={961} priority sizes="(max-width: 900px) 80vw, 400px" />
+        <Image src="/yssa-portrait.webp" alt={`Portrait of ${name}`} width={783} height={961} priority sizes="(max-width: 900px) 340px, 360px" />
         <span className="portrait-glare" aria-hidden="true" />
       </div>
       <figcaption className="portrait-meta">
@@ -96,7 +96,8 @@ export function CountUp({ value, suffix }: { value: number; suffix?: string }) {
     };
   }, [value]);
   return (
-    <span ref={el} className="impact-num" aria-label={`${value}${suffix ?? ""}`}>
+    <span ref={el} className="impact-num">
+      <span className="sr-only">{`${value}${suffix ?? ""}`}</span>
       <span aria-hidden="true">
         {n}
         {suffix && <em>{suffix}</em>}

@@ -66,14 +66,14 @@ export default function Nav() {
     <>
       <header className={scrolled ? "nav scrolled" : "nav"}>
         <div className="wrap nav-in">
-          <a href="#top" className="logo" aria-label="Yssa, back to top">
+          <a href="/#top" className="logo" aria-label="Yssa, back to top">
             Yssa<span>.</span>
           </a>
           <nav aria-label="Sections">
             <ul className={open ? "nav-links open" : "nav-links"} id="nav-links">
               {LINKS.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} className={active === l.id ? "active" : undefined} aria-current={active === l.id ? "true" : undefined} onClick={() => setOpen(false)}>
+                  <a href={`/#${l.id}`} className={active === l.id ? "active" : undefined} aria-current={active === l.id ? "true" : undefined} onClick={() => setOpen(false)}>
                     {l.label}
                   </a>
                 </li>

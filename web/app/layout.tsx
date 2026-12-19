@@ -9,14 +9,29 @@ import "@fontsource/inter/600-italic.css";
 import "@fontsource/inter/700.css";
 import "./globals.css";
 
+const SITE_URL = process.env.SITE_URL ?? "https://alyssa-lee.vercel.app";
+
 export const metadata: Metadata = {
-  title: "Alyssa Alexandra Lee | Data Analyst",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Alyssa Alexandra Lee | Data Analyst",
+    template: "%s",
+  },
   description:
     "Data analyst at Docquity building HCP lookalike models, content preference models and dashboards in Python, SQL and machine learning. Previously forecasting electricity prices in the Philippine spot market.",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Alyssa Alexandra Lee | Data Analyst",
-    description: "Lookalike models, preference models and dashboards in Python, SQL and machine learning.",
+    description: "Machine learning models, data pipelines and dashboards in Python and SQL.",
+    url: "/",
+    siteName: "Alyssa Alexandra Lee",
+    locale: "en_PH",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Alyssa Alexandra Lee | Data Analyst",
+    description: "Machine learning models, data pipelines and dashboards in Python and SQL.",
   },
 };
 

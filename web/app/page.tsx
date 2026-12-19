@@ -24,8 +24,21 @@ export default async function Home() {
   const certsShown = p.certs.slice(0, 4);
   const certsMore = p.certs.slice(4);
 
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: p.name,
+    jobTitle: "Data Analyst",
+    worksFor: { "@type": "Organization", name: "Docquity" },
+    address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "PH" },
+    email: `mailto:${p.email}`,
+    url: process.env.SITE_URL ?? "https://alyssa-lee.vercel.app",
+    sameAs: [p.links.linkedin, p.links.github],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <Nav />
 
       <main id="top">
@@ -33,7 +46,7 @@ export default async function Home() {
         <section className="hero" aria-labelledby="name">
           <div className="wrap hero-in">
             <div>
-              <p className="hello">Hi, I’m Yssa</p>
+              <p className="hello">Hi, I’m Yssa, a <b>data analyst at Docquity</b></p>
               <h1 id="name">
                 {nameParts.join(" ")}
                 <br />
@@ -45,6 +58,7 @@ export default async function Home() {
                 <a className="btn primary" href="#work">See my work</a>
                 <a className="btn" href="#contact">Get in touch</a>
                 <span className="socials">
+                  <a className="text-link" href="/resume">Resume</a>
                   <a className="text-link" href={p.links.linkedin}>LinkedIn</a>
                   <a className="text-link" href={p.links.github}>GitHub</a>
                 </span>

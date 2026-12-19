@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Build } from "@/lib/api";
 import LookalikeMap from "./LookalikeMap";
@@ -31,6 +32,11 @@ export default function Work({ builds }: { builds: Build[] }) {
             <p className="meta">{featured.where}</p>
             <h3>{featured.title}</h3>
             <p className="desc">{featured.text}</p>
+            {featured.slug && (
+              <Link className="case-link" href={`/work/${featured.slug}`}>
+                Read the case study <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
           {featured.visual === "lookalike" && (
             <figure className="feature-map">
@@ -53,6 +59,11 @@ export default function Work({ builds }: { builds: Build[] }) {
             <p className="meta">{b.where}</p>
             <h3>{b.title}</h3>
             <p className="desc">{b.text}</p>
+            {b.slug && (
+              <Link className="case-link" href={`/work/${b.slug}`}>
+                Read the case study <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </li>
         ))}
       </ul>

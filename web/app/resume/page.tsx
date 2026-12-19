@@ -7,6 +7,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Resume | Alyssa Alexandra Lee",
   description: "One-page resume of Alyssa Alexandra Lee, data analyst.",
+  alternates: { canonical: "/resume" },
+  openGraph: { title: "Resume | Alyssa Alexandra Lee", url: "/resume", images: ["/opengraph-image.jpg"] },
 };
 
 function Bullets({ items }: { items: string[] }) {
