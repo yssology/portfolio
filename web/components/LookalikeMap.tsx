@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Illustrative only, not real doctor data: a map of doctors where similar
-// profiles sit close together. Pink hearts are current prescribers; ringed
+// profiles sit close together. Pink hearts are survey respondents; ringed
 // dots near them are the lookalikes the model would surface.
 
 function rng(seed: number) {
@@ -61,7 +61,7 @@ export default function LookalikeMap() {
     const narrow = W < 420;
 
     svg = (
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative map of doctors. Pink hearts mark current prescribers of a molecule; nearby doctors with similar profiles are ringed as likely new prescribers, while the rest stay faded.">
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative map of doctors. Pink hearts mark doctors who answered a survey; nearby doctors who behave like them are ringed as lookalikes, while the rest stay faded.">
         {centers.map((c, i) => (
           <circle key={i} cx={X(c.x)} cy={Y(c.y)} r={rr} className="lk-halo" />
         ))}
@@ -78,8 +78,8 @@ export default function LookalikeMap() {
         {prescribers.map((p, i) => (
           <path key={i} d={HEART} transform={`translate(${X(p.x)} ${Y(p.y) + 4}) scale(0.8)`} className="lk-rx" />
         ))}
-        <text x={X(centers[0].x)} y={Y(centers[0].y) - rr - 10} textAnchor="middle" className="lk-ann">current prescribers</text>
-        <text x={X(centers[1].x) + (narrow ? 0 : rr * 0.2)} y={Y(centers[1].y) + rr + 24} textAnchor="middle" className="lk-ann rose">likely new prescribers</text>
+        <text x={X(centers[0].x)} y={Y(centers[0].y) - rr - 10} textAnchor="middle" className="lk-ann">survey respondents</text>
+        <text x={X(centers[1].x) + (narrow ? 0 : rr * 0.2)} y={Y(centers[1].y) + rr + 24} textAnchor="middle" className="lk-ann rose">lookalike doctors</text>
       </svg>
     );
   }
