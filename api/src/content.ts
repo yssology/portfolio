@@ -15,6 +15,16 @@ export type Build = { title: string; where: string; area: "Healthcare" | "Energy
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
 
+export type ResumeJob = { role: string; org: string; place: string; when: string; points: string[] };
+export type Resume = {
+  title: string;
+  summary: string;
+  jobs: ResumeJob[];
+  skills: { group: string; items: string }[];
+  certs: { group: string; items: string }[];
+  awards: string[];
+};
+
 export type Profile = {
   name: string;
   role: string;
@@ -31,6 +41,7 @@ export type Profile = {
   award: { title: string; event: string; text: string };
   certs: Cert[];
   education: { school: string; degree: string; years: string }[];
+  resume: Resume;
 };
 
 export const profile: Profile = {
@@ -197,4 +208,73 @@ export const profile: Profile = {
     { name: "WCO Certification Fundamentals Training", issuer: "PEMC", date: "Jan 2025" },
   ],
   education: [{ school: "University of the Philippines", degree: "BS Computer Science", years: "2019–2023" }],
+
+  // One-page resume at /resume. Shorter than the website text so it fits on one printed page.
+  resume: {
+    title: "Data Analyst",
+    summary:
+      "Data analyst building machine learning models, data pipelines and dashboards in Python and SQL, from HCP targeting for pharma brands across Southeast Asia to electricity price forecasting.",
+    jobs: [
+      {
+        role: "Data Analyst",
+        org: "Docquity",
+        place: "Taguig, PH, Hybrid",
+        when: "Apr 2026 – Present",
+        points: [
+          "Built a weekly HCP lookalike model across 21 therapy areas, seeded by survey respondents.",
+          "Built the AIDE Lookalike App, scoring 500K+ doctors with CatBoost; used in 5 countries.",
+          "Developed a quarterly Medical Theme Preference Model: seven themes across five markets.",
+          "Built the Integrated Pillar Scores dashboard, QBR insights and a Python sales report.",
+        ],
+      },
+      {
+        role: "Energy Data Scientist",
+        org: "Primelectric Holdings Inc.",
+        place: "Iloilo City, PH, On-site",
+        when: "Sep 2025 – Apr 2026",
+        points: [
+          "Led a WESM price forecasting tool: ML models served via REST API and automated pipelines.",
+          "Automated workflows in Python, maintained dashboards and prepared the end-of-day report.",
+        ],
+      },
+      {
+        role: "Energy Sourcing and Trading Specialist",
+        org: "MORE Power",
+        place: "Iloilo City, PH, On-site",
+        when: "May 2024 – Sep 2025",
+        points: [
+          "Built real-time trading, rates and statistics dashboards for MORE Power and NEPC.",
+          "Mapped power producers in QGIS by utilities served and generation cost.",
+        ],
+      },
+      {
+        role: "Artificial Intelligence Intern",
+        org: "Suvidha Foundation",
+        place: "Remote, Internship",
+        when: "Mar – Apr 2024",
+        points: [],
+      },
+      {
+        role: "Data Analytics Intern",
+        org: "Dashlabs.ai (YC W21)",
+        place: "Remote, Internship",
+        when: "Jun – Aug 2022",
+        points: ["Built a Selenium scraper for medical laboratory test data and did EDA for a PhilHealth project."],
+      },
+    ],
+    skills: [
+      { group: "Languages and web", items: "Python, SQL, TypeScript, Java, Dart, Next.js, Flask" },
+      { group: "Data", items: "PostgreSQL, Amazon Redshift, data pipelines, data modeling, Tableau, QGIS" },
+      { group: "Machine learning", items: "CatBoost, forecasting, computer vision (YOLOv5), statistics" },
+    ],
+    certs: [
+      {
+        group: "Certifications",
+        items:
+          "Microsoft Foundations of AI and ML (2026), IBM EDA for ML (2025), Tableau (2025)",
+      },
+      { group: "Training", items: "PEMC courses on WESM governance, market monitoring, reserves and forecasting (2025–26)" },
+    ],
+    awards: ["Thesis: Mapuslan, a YOLOv5 waste classification app; 1st runner-up, Diliman Solutions Challenge"],
+  },
 };

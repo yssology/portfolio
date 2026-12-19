@@ -11,6 +11,16 @@ export type Job = {
 export type Build = { title: string; where: string; area: "Healthcare" | "Energy"; text: string; featured?: boolean; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
+export type ResumeJob = { role: string; org: string; place: string; when: string; points: string[] };
+export type Resume = {
+  title: string;
+  summary: string;
+  jobs: ResumeJob[];
+  skills: { group: string; items: string }[];
+  certs: { group: string; items: string }[];
+  awards: string[];
+};
+
 export type Profile = {
   name: string;
   role: string;
@@ -27,6 +37,7 @@ export type Profile = {
   award: { title: string; event: string; text: string };
   certs: Cert[];
   education: { school: string; degree: string; years: string }[];
+  resume?: Resume;
 };
 
 const API_URL = process.env.API_URL ?? "http://localhost:4000";
