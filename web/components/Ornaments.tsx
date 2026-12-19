@@ -43,7 +43,7 @@ export function Rosette({ className, size = 72 }: Props) {
       {scallops}
       <circle cx="36" cy="30" r="22" fill="var(--butter)" stroke="var(--ink)" strokeWidth="1.5" />
       <circle cx="36" cy="30" r="15" fill="#fff" stroke="var(--ink)" strokeWidth="1.5" />
-      <text x="36" y="37" textAnchor="middle" fontFamily="'Bebas Neue', Impact, sans-serif" fontSize="20" letterSpacing="0.5" fill="#3b1828">2nd</text>
+      <text x="36" y="37" textAnchor="middle" fontFamily="'Playfair Display', Georgia, serif" fontSize="20" letterSpacing="0.5" fill="#3b1828">2nd</text>
     </svg>
   );
 }
