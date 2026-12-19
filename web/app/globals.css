@@ -106,6 +106,9 @@ button { font: inherit; color: inherit; }
 /* Hero */
 .hero { padding-block: clamp(36px, 5vw, 64px) clamp(40px, 5vw, 64px); }
 .hero-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+.open-to { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 7px 14px 7px 12px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; color: var(--ink); }
+.open-dot { width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 4px color-mix(in srgb, #1f9d55 20%, transparent); flex: none; }
+@media (max-width: 420px) { .open-to { font-size: 13px; gap: 8px; padding: 6px 12px 6px 10px; margin-bottom: 18px; } }
 .hello { font-weight: 500; font-size: 17px; color: var(--mute); margin-bottom: 14px; }
 .hello b { font-weight: 600; color: var(--ink); }
 .hero h1 { font-size: clamp(46px, 6vw, 84px); line-height: 1; }

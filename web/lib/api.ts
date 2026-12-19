@@ -41,6 +41,7 @@ export type Profile = {
   role: string;
   intro: string;
   location: string;
+  openTo?: string;
   tools: string[];
   impact: { value: number; suffix?: string; label: string }[];
   email: string;

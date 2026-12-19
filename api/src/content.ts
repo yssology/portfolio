@@ -45,6 +45,7 @@ export type Profile = {
   role: string;
   intro: string;
   location: string;
+  openTo?: string;
   tools: string[];
   impact: { value: number; suffix?: string; label: string }[];
   email: string;
@@ -66,6 +67,8 @@ export const profile: Profile = {
   intro:
     "I build models and tools that help pharma brands reach the right doctors across Southeast Asia. Before that, I forecast spot prices and built live trading dashboards in the Visayas electricity market.",
   location: "Makati, Philippines",
+  // Shown at the top of the page; delete this line to hide it
+  openTo: "Open to data science roles in Makati or remote",
   // Tags under the intro
   tools: ["Python", "SQL", "Machine learning", "PostgreSQL", "Redshift", "Next.js", "Tableau"],
   // Big numbers under the hero (they count up as visitors scroll to them)

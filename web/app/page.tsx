@@ -46,6 +46,12 @@ export default async function Home() {
         <section className="hero" aria-labelledby="name">
           <div className="wrap hero-in">
             <div>
+              {p.openTo && (
+                <p className="open-to">
+                  <span className="open-dot" aria-hidden="true" />
+                  {p.openTo}
+                </p>
+              )}
               <p className="hello">Hi, I’m Yssa, a <b>data analyst at Docquity</b></p>
               <h1 id="name">
                 {nameParts.join(" ")}
