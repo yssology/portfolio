@@ -1,4 +1,3 @@
-import ContactForm from "@/components/ContactForm";
 import { CopyEmail, CountUp, Rotator, TiltPortrait } from "@/components/HeroBits";
 import Nav from "@/components/Nav";
 import Work from "@/components/Work";
@@ -245,11 +244,14 @@ export default async function Home() {
         {/* Contact */}
         <section className="section contact" id="contact" aria-labelledby="c-h">
           <div className="wrap contact-in">
-            <div>
-              <h2 id="c-h">Let’s talk data</h2>
-              <p className="lead">I’m glad to hear about lookalike models, forecasting, dashboards and data pipelines. Send a note here or email me directly.</p>
+            <h2 id="c-h">Let’s talk data</h2>
+            <div className="reach">
+              <p className="lead">For work, collaborations and everything else, reach me at</p>
               <div className="email-row">
-                <a className="email text-link" href={`mailto:${p.email}`}>{p.email}</a>
+                <a className="email" href={`mailto:${p.email}`}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>
+                  <span>{p.email}</span>
+                </a>
                 <CopyEmail email={p.email} />
               </div>
               <div className="socials">
@@ -257,7 +259,6 @@ export default async function Home() {
                 <a className="text-link" href={p.links.github}>GitHub</a>
               </div>
             </div>
-            <ContactForm email={p.email} />
           </div>
         </section>
       </main>
