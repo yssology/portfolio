@@ -51,7 +51,7 @@ export function TiltPortrait({ name, city, timeZone }: { name: string; city: str
   return (
     <figure className="portrait" onPointerMove={onMove} onPointerLeave={onLeave} style={{ margin: 0 }}>
       <div className="portrait-card" ref={card}>
-        <Image src="/yssa-portrait-v2.webp" alt={`Portrait of ${name}`} width={783} height={961} priority sizes="(max-width: 900px) 340px, 360px" />
+        <Image src="/yssa-portrait-v3.webp" alt={`Portrait of ${name}`} width={783} height={961} priority sizes="(max-width: 900px) 340px, 360px" />
         <span className="portrait-glare" aria-hidden="true" />
       </div>
       <figcaption className="portrait-meta">
