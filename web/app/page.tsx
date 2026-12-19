@@ -245,7 +245,6 @@ export default async function Home() {
       <footer className="foot">
         <div className="wrap foot-in">
           <span>© {new Date().getFullYear()} {p.name}</span>
-          <span>Built with Next.js and Hono</span>
         </div>
       </footer>
     </>
