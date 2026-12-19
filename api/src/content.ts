@@ -61,7 +61,6 @@ export const profile: Profile = {
         "Handle data requests from Account Managers with clear, client-ready analyses.",
         "Maintain and update a client’s monthly sales reporting template using Python, combining data from multiple e-commerce channels and keeping it accurate and consistent.",
       ],
-      tools: ["Python", "SQL", "Amazon Redshift", "CatBoost", "PostgreSQL", "Data modeling", "Flask", "Next.js", "TypeScript"],
     },
     {
       when: "Sep 2025 – Apr 2026",
