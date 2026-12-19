@@ -36,7 +36,7 @@ export default function Work({ builds }: { builds: Build[] }) {
             <figure className="feature-map">
               <LookalikeMap runKey={run} />
               <figcaption>
-                <span>Hover or tap a heart to see its lookalikes. Illustration, not real data.</span>
+                <span>Hover or tap a filled dot to see its lookalikes. Illustration, not real data.</span>
                 <button type="button" className="replay" onClick={() => setRun((r) => r + 1)}>
                   Run again
                 </button>

@@ -15,6 +15,9 @@
   --lilac-deep: #d9ccf5;
   --butter: #fff1b8;
   --grid: #efe8ec;
+  --tone-2: #5b5361;
+  --tone-3: #a39aa8;
+  --tone-4: #d9d2dc;
   --rose: var(--accent);
   --display: "Playfair Display", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -36,6 +39,9 @@
   --lilac-deep: #4a3d6e;
   --butter: #5a4a1e;
   --grid: #26222a;
+  --tone-2: #b6adba;
+  --tone-3: #7a7180;
+  --tone-4: #45404b;
   color-scheme: dark;
 }
 
@@ -152,38 +158,39 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .feature { grid-template-columns: minmax(0, 1fr); } .work-grid { grid-template-columns: minmax(0, 1fr); } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Work illustrations */
-.work-visual { margin: 0 0 8px; background: var(--surface); border-radius: 14px; padding: 12px; }
+/* Work illustrations: formal and minimal */
+.work-visual { margin: 0 0 8px; background: var(--surface); border-radius: 12px; padding: 14px 14px 10px; }
 .work-visual svg { display: block; width: 100%; height: auto; }
-.wv-label { font: 600 12px var(--sans); fill: var(--mute); }
-.wv-ann { font: italic 600 13px var(--sans); fill: var(--ink); }
-.wv-code { font: 600 13px var(--sans); fill: #f3d3de; }
-.wv-code.ok { fill: #ff9fbf; }
-.wv-ink { fill: var(--ink); opacity: .7; }
-.wv-rule { stroke: var(--ink); stroke-opacity: .3; stroke-width: 1.5; fill: none; }
-.wv-dots { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 1 6; stroke-linecap: round; }
-.wv-track { fill: var(--ink); opacity: .08; }
-.wv-trackstroke { stroke: var(--ink); stroke-opacity: .08; }
-.wv-window, .wv-tile, .wv-card { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
-.wv-text { fill: var(--ink); opacity: .45; }
-.wv-land { fill: var(--lilac); stroke: var(--lilac-deep); stroke-width: 2; }
-.wv-term { fill: #2a1620; }
+.wv-label { font: 500 11px var(--sans); fill: var(--mute); letter-spacing: .01em; }
+.wv-label.strong { font-weight: 600; fill: var(--ink); }
+.wv-axis { stroke: var(--ink); stroke-opacity: .35; stroke-width: 1; fill: none; }
+.wv-grid { stroke: var(--ink); stroke-opacity: .08; stroke-width: 1; }
+.wv-track { fill: var(--ink); opacity: .07; }
+.wv-bar { fill: var(--tone-2); }
+.wv-accent { fill: var(--accent); }
+.wv-text { fill: var(--ink); opacity: .22; }
+.wv-frame { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
+.wv-box { fill: none; stroke: var(--tone-2); stroke-width: 1.5; }
+.wv-pin { fill: var(--tone-3); stroke: var(--bg); stroke-width: 1.5; }
+.wv-land { fill: var(--bg); stroke: var(--ink); stroke-opacity: .25; stroke-width: 1; }
+.wv-line-accent { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.wv-line-muted { stroke: var(--tone-3); stroke-width: 1.25; fill: none; stroke-dasharray: 3 3; }
 
 /* Lookalike map */
 .lk-box { height: clamp(240px, 26vw, 320px); width: 100%; }
 .lk-box svg { display: block; overflow: visible; }
-.lk-halo { fill: var(--accent); fill-opacity: .06; stroke: var(--accent); stroke-opacity: .4; stroke-width: 1.5; stroke-dasharray: 3 6; }
-.lk-dot { fill: var(--mute); opacity: .28; }
-.lk-link { stroke: var(--accent); stroke-opacity: .45; stroke-width: 1.2; animation: fade .4s ease var(--d) both; transition: stroke-opacity .2s ease; }
-.lk-new { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) var(--d) both; transition: stroke-opacity .2s ease, fill-opacity .2s ease; }
-.lk-rx { fill: var(--accent); stroke: var(--bg); stroke-width: 2; cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
-.lk-rx:hover, .lk-rx.on { transform: scale(1.25); }
+.lk-halo { fill: none; stroke: var(--ink); stroke-opacity: .22; stroke-width: 1; stroke-dasharray: 2 4; }
+.lk-dot { fill: var(--tone-3); opacity: .45; }
+.lk-link { stroke: var(--accent); stroke-opacity: .35; stroke-width: 1; animation: fade .4s ease var(--d) both; transition: stroke-opacity .2s ease; }
+.lk-new { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) var(--d) both; transition: stroke-opacity .2s ease, fill-opacity .2s ease; }
+.lk-rx { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
+.lk-rx:hover, .lk-rx.on { transform: scale(1.35); }
 .lk-focus .lk-new.dim { stroke-opacity: .18; fill-opacity: .18; }
 .lk-focus .lk-link.dim { stroke-opacity: .05; }
 .lk-focus .lk-rx:not(.on) { fill-opacity: .35; }
-.lk-focus .lk-link.on { stroke-opacity: 1; stroke-width: 2; }
-.lk-ann { font: italic 600 14px var(--sans); fill: var(--ink); }
-.lk-ann.rose { fill: var(--accent); }
+.lk-focus .lk-link.on { stroke-opacity: .9; stroke-width: 1.5; }
+.lk-ann { font: 500 11px var(--sans); fill: var(--mute); letter-spacing: .01em; }
+.lk-ann.rose { fill: var(--accent); font-weight: 600; }
 @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* Experience timeline */

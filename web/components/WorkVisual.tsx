@@ -1,11 +1,16 @@
-// Small illustrations for the Selected work cards. All are illustrative, not real data.
+// Small, formal illustrations for the Selected work cards: hairline axes, grey for context,
+// the accent colour only for what matters. All are illustrative, not real data.
 
 export type VisualKind = "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker";
 
-const THEME = ["var(--rose)", "#8f73d9", "#e3a92f", "#f0845a"];
+const W = 400;
+const H = 170;
+
+// Four muted theme tones that work in light and dark mode
+const TONES = ["var(--accent)", "var(--tone-2)", "var(--tone-3)", "var(--tone-4)"];
 
 function Themes() {
-  // Each row is a doctor; each cell their top content theme that quarter
+  // Rows are doctors, columns quarters; each cell is that doctor's top theme that quarter
   const rows = [
     [0, 0, 1, 1],
     [2, 2, 2, 3],
@@ -13,19 +18,27 @@ function Themes() {
     [3, 3, 1, 1],
     [0, 2, 2, 2],
   ];
-  const qx = (i: number) => 92 + i * 72;
+  const x0 = 70;
+  const cw = 64;
+  const ch = 18;
+  const gap = 4;
   return (
-    <svg viewBox="0 0 400 170" role="img" aria-label="Illustrative grid: five doctors across four quarters, each cell coloured by the medical theme that doctor engaged with most that quarter.">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative grid: five doctors across four quarters, each cell shaded by the medical theme that doctor engaged with most that quarter.">
       {["Q1", "Q2", "Q3", "Q4"].map((q, i) => (
-        <text key={q} x={qx(i) + 30} y="18" textAnchor="middle" className="wv-label">{q}</text>
+        <text key={q} x={x0 + i * (cw + gap) + cw / 2} y="16" textAnchor="middle" className="wv-label">{q}</text>
       ))}
       {rows.map((r, y) => (
-        <g key={y} transform={`translate(0 ${30 + y * 27})`}>
-          <circle cx="44" cy="7" r="6" className="wv-ink" />
-          <path d="M33 24 C33 16 38 13 44 13 C50 13 55 16 55 24 Z" className="wv-ink" />
+        <g key={y}>
+          <text x={x0 - 12} y={34 + y * (ch + gap) + ch / 2 + 4} textAnchor="end" className="wv-label">HCP {y + 1}</text>
           {r.map((t, i) => (
-            <rect key={i} x={qx(i)} y="1" width="60" height="21" rx="7" fill={THEME[t]} opacity={i === 3 ? 1 : 0.55} />
+            <rect key={i} x={x0 + i * (cw + gap)} y={26 + y * (ch + gap)} width={cw} height={ch} rx="2" fill={TONES[t]} />
           ))}
+        </g>
+      ))}
+      {["Theme A", "Theme B", "Theme C", "Theme D"].map((t, i) => (
+        <g key={t} transform={`translate(${x0 + i * 72} 152)`}>
+          <rect width="8" height="8" y="-7" rx="1.5" fill={TONES[i]} />
+          <text x="13" className="wv-label">{t}</text>
         </g>
       ))}
     </svg>
@@ -34,28 +47,26 @@ function Themes() {
 
 function Pillars() {
   const bars = [0.82, 0.64, 0.9, 0.48];
-  const C = 2 * Math.PI * 34;
-  let acc = 0;
+  const x0 = 96;
+  const bw = 270;
   return (
-    <svg viewBox="0 0 400 170" role="img" aria-label="Illustrative dashboard: four campaign pillar bars combining into one integrated score ring.">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative bar chart: four campaign pillar scores and the integrated score that combines them.">
       {bars.map((v, i) => (
-        <g key={i} transform={`translate(24 ${26 + i * 34})`}>
-          <rect width="200" height="18" rx="9" className="wv-track" />
-          <rect width={200 * v} height="18" rx="9" fill={THEME[i]} />
+        <g key={i} transform={`translate(0 ${14 + i * 28})`}>
+          <text x={x0 - 12} y="10" textAnchor="end" className="wv-label">Pillar {i + 1}</text>
+          <rect x={x0} y="2" width={bw} height="10" className="wv-track" />
+          <rect x={x0} y="2" width={bw * v} height="10" className="wv-bar" />
         </g>
       ))}
-      <path d="M236 85 L276 85" className="wv-rule" strokeDasharray="4 5" />
-      <g transform="translate(326 85) rotate(-90)">
-        <circle r="34" fill="none" className="wv-trackstroke" strokeWidth="14" />
-        {bars.map((v, i) => {
-          const len = (v / bars.reduce((a, b) => a + b, 0)) * C * 0.86;
-          const seg = <circle key={i} r="34" fill="none" stroke={THEME[i]} strokeWidth="14" strokeDasharray={`${len - 3} ${C}`} strokeDashoffset={-acc} />;
-          acc += len;
-          return seg;
-        })}
+      <line x1={x0 - 80} x2={x0 + bw} y1="128" y2="128" className="wv-axis" />
+      <g transform="translate(0 138)">
+        <text x={x0 - 12} y="10" textAnchor="end" className="wv-label strong">Integrated</text>
+        <rect x={x0} y="2" width={bw} height="10" className="wv-track" />
+        <rect x={x0} y="2" width={bw * 0.71} height="10" className="wv-accent" />
       </g>
-      <path d="M0 6s-9-5.5-11.5-11.2C-13.3-9.4-10.8-14-6.4-14c2.6 0 4.4 1.4 6.4 3.8 2-2.4 3.8-3.8 6.4-3.8 4.4 0 6.9 4.6 5 8.8C9 0.5 0 6 0 6Z" transform="translate(326 91)" fill="var(--rose)" />
-      <text x="326" y="148" textAnchor="middle" className="wv-label">one view</text>
+      {[0, 0.5, 1].map((t) => (
+        <line key={t} x1={x0 + bw * t} x2={x0 + bw * t} y1="10" y2="152" className="wv-grid" />
+      ))}
     </svg>
   );
 }
@@ -66,73 +77,85 @@ function Forecast() {
   const hrs = Array.from({ length: 24 }, (_, h) => h);
   const act = hrs.map((h) => shape(h) + 0.32 * Math.sin(h * 1.7) + 0.2 * Math.cos(h * 2.9));
   const fc = hrs.map((h) => shape(h) + 0.08 * Math.sin(h * 0.9));
-  const x = (h: number) => 20 + (h / 23) * 360;
-  const y = (v: number) => 140 - ((v - 1.8) / 4.6) * 120;
+  const x = (h: number) => 34 + (h / 23) * 352;
+  const y = (v: number) => 138 - ((v - 1.8) / 4.6) * 112;
   const line = (a: number[]) => a.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
-  const pk = fc.indexOf(Math.max(...fc));
   return (
-    <svg viewBox="0 0 400 170" role="img" aria-label="Illustrative 24-hour electricity price curve with a forecast line tracking the actual price and an evening peak.">
-      <path d={`${line(fc)} L${x(23)} 140 L${x(0)} 140 Z`} fill="var(--rose)" opacity=".14" />
-      <path d={line(act)} fill="none" className="wv-dots" />
-      <path d={line(fc)} fill="none" stroke="var(--rose)" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-      <path d="M0 6s-9-5.5-11.5-11.2C-13.3-9.4-10.8-14-6.4-14c2.6 0 4.4 1.4 6.4 3.8 2-2.4 3.8-3.8 6.4-3.8 4.4 0 6.9 4.6 5 8.8C9 0.5 0 6 0 6Z" transform={`translate(${x(pk)} ${y(fc[pk]) - 2}) scale(.8)`} fill="var(--rose)" stroke="var(--paper)" strokeWidth="2" />
-      {[0, 6, 12, 18].map((h) => (
-        <text key={h} x={x(h)} y="162" textAnchor="middle" className="wv-label">{String(h).padStart(2, "0")}:00</text>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative 24-hour electricity price chart: a forecast line closely tracking the actual price, low overnight with an evening peak.">
+      {[0, 1, 2, 3].map((i) => (
+        <line key={i} x1="34" x2="386" y1={26 + i * 37.3} y2={26 + i * 37.3} className="wv-grid" />
       ))}
-      <text x={x(pk) - 16} y={y(fc[pk]) - 4} textAnchor="end" className="wv-ann">forecast</text>
+      <line x1="34" x2="386" y1="138" y2="138" className="wv-axis" />
+      <path d={line(act)} fill="none" className="wv-line-muted" />
+      <path d={line(fc)} fill="none" className="wv-line-accent" />
+      {[0, 6, 12, 18, 23].map((h) => (
+        <text key={h} x={x(h)} y="156" textAnchor={h === 0 ? "start" : h === 23 ? "end" : "middle"} className="wv-label">{String(h).padStart(2, "0")}:00</text>
+      ))}
+      <g transform="translate(34 12)">
+        <line x1="0" x2="16" y1="-3" y2="-3" className="wv-line-accent" />
+        <text x="22" className="wv-label">Forecast</text>
+        <line x1="88" x2="104" y1="-3" y2="-3" className="wv-line-muted" />
+        <text x="110" className="wv-label">Actual</text>
+      </g>
     </svg>
   );
 }
 
 function Trading() {
-  const vals = Array.from({ length: 18 }, (_, i) => 0.35 + 0.3 * Math.sin(i / 2.4) + 0.25 * Math.exp(-((i - 13) ** 2) / 5));
-  const now = 13;
+  const vals = Array.from({ length: 24 }, (_, i) => 0.35 + 0.28 * Math.sin(i / 3) + 0.3 * Math.exp(-((i - 18) ** 2) / 6));
+  const now = 17;
+  const x0 = 34;
+  const bw = 352 / 24;
   return (
-    <svg viewBox="0 0 400 170" role="img" aria-label="Illustrative live trading dashboard with two summary tiles and hourly price bars, the current hour highlighted.">
-      <rect x="10" y="8" width="380" height="154" rx="14" className="wv-window" />
-      <path d="M10 34 L390 34" className="wv-rule" />
-      {[0, 1, 2].map((i) => <circle key={i} cx={28 + i * 14} cy="21" r="4.5" fill={THEME[i]} />)}
-      <rect x="300" y="15" width="74" height="12" rx="6" fill="var(--rose)" opacity=".85" />
-      {[0, 1].map((i) => (
-        <g key={i} transform={`translate(26 ${48 + i * 54})`}>
-          <rect width="96" height="44" rx="10" className="wv-tile" />
-          <rect x="12" y="10" width="42" height="7" rx="3.5" className="wv-text" />
-          <rect x="12" y="24" width="64" height="11" rx="5" fill={THEME[i]} />
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative live trading dashboard: two summary figures above hourly price bars, with the current hour highlighted.">
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(${x0 + i * 120} 6)`}>
+          <rect width="108" height="34" rx="4" className="wv-frame" />
+          <rect x="10" y="9" width="40" height="5" rx="1" className="wv-text" />
+          <rect x="10" y="20" width={i === 0 ? 62 : 48} height="7" rx="1" className={i === 0 ? "wv-accent" : "wv-bar"} />
         </g>
       ))}
-      {vals.map((v, i) => (
-        <rect key={i} x={140 + i * 13.4} y={150 - v * 100} width="9" height={v * 100} rx="3" fill={i === now ? "var(--rose)" : "var(--lilac-deep)"} />
+      {[0, 1, 2].map((i) => (
+        <line key={i} x1={x0} x2={x0 + 352} y1={58 + i * 30} y2={58 + i * 30} className="wv-grid" />
       ))}
-      <path d={`M${140 + now * 13.4 + 4.5} 44 L${140 + now * 13.4 + 4.5} 152`} stroke="var(--rose)" strokeWidth="1.5" strokeDasharray="3 4" />
-      <text x={140 + now * 13.4 + 10} y="52" className="wv-ann">now</text>
+      {vals.map((v, i) => (
+        <rect key={i} x={x0 + i * bw + 2} y={140 - v * 80} width={bw - 4} height={v * 80} className={i === now ? "wv-accent" : i > now ? "wv-track" : "wv-bar"} />
+      ))}
+      <line x1={x0} x2={x0 + 352} y1="140" y2="140" className="wv-axis" />
+      <text x={x0 + now * bw + bw / 2} y="158" textAnchor="middle" className="wv-label strong">Now</text>
+      <text x={x0} y="158" className="wv-label">00:00</text>
+      <text x={x0 + 352} y="158" textAnchor="end" className="wv-label">23:00</text>
     </svg>
   );
 }
 
 function PlantMap() {
   const pins = [
-    { x: 96, y: 72, r: 7 },
-    { x: 132, y: 104, r: 10 },
-    { x: 70, y: 112, r: 6 },
-    { x: 246, y: 64, r: 8 },
-    { x: 280, y: 110, r: 11 },
-    { x: 318, y: 82, r: 6 },
+    { x: 96, y: 74, r: 5 },
+    { x: 132, y: 104, r: 8 },
+    { x: 72, y: 112, r: 4.5 },
+    { x: 246, y: 66, r: 6 },
+    { x: 280, y: 108, r: 9 },
+    { x: 318, y: 82, r: 4.5 },
   ];
   return (
-    <svg viewBox="0 0 400 170" role="img" aria-label="Illustrative map of two islands with power plant pins sized by generation cost, one pin showing a pop-up card.">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative map of two islands with power plants sized by generation cost; one plant is selected with its details card.">
       <path d="M40 92 C36 60 70 40 110 44 C150 48 176 72 170 104 C164 132 124 146 90 140 C58 134 42 120 40 92 Z" className="wv-land" />
       <path d="M214 70 C220 44 262 34 300 40 C340 46 362 74 352 104 C342 134 296 146 258 136 C226 128 208 98 214 70 Z" className="wv-land" />
-      <path d="M170 104 Q194 96 214 92" className="wv-rule" strokeDasharray="3 5" />
       {pins.map((p, i) => (
-        <g key={i}>
-          <circle cx={p.x} cy={p.y} r={p.r} fill={i === 4 ? "var(--rose)" : "var(--paper)"} stroke="var(--rose)" strokeWidth="3" />
-        </g>
+        <circle key={i} cx={p.x} cy={p.y} r={p.r} className={i === 4 ? "wv-accent" : "wv-pin"} />
       ))}
-      <g transform="translate(296 116)">
-        <path d="M-6 -4 L4 6 L-10 6 Z" className="wv-card" />
-        <rect x="-14" y="6" width="92" height="44" rx="8" className="wv-card" />
-        <rect x="-4" y="16" width="46" height="7" rx="3.5" className="wv-text" />
-        <rect x="-4" y="30" width="66" height="7" rx="3.5" fill="var(--rose)" opacity=".7" />
+      <line x1="288" y1="114" x2="312" y2="132" className="wv-axis" />
+      <g transform="translate(312 126)">
+        <rect width="78" height="36" rx="4" className="wv-frame" />
+        <rect x="9" y="9" width="44" height="5" rx="1" className="wv-text" />
+        <rect x="9" y="20" width="58" height="6" rx="1" className="wv-accent" />
+      </g>
+      <g transform="translate(40 160)">
+        {[4.5, 7, 9.5].map((r, i) => (
+          <circle key={r} cx={i * 22} cy="-4" r={r} className="wv-pin" />
+        ))}
+        <text x="70" className="wv-label">Generation cost</text>
       </g>
     </svg>
   );
@@ -146,20 +169,26 @@ function Tracker() {
     { done: false, w: 96 },
   ];
   return (
-    <svg viewBox="0 0 400 170" role="img" aria-label="Illustrative task tracker with two tasks checked off, next to a script that has just finished running.">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative task tracker with two tasks completed, beside a run log showing an automated report finished.">
       {rows.map((r, i) => (
-        <g key={i} transform={`translate(20 ${18 + i * 36})`}>
-          <rect width="24" height="24" rx="7" fill={r.done ? "var(--rose)" : "var(--paper)"} stroke="var(--rose)" strokeWidth="2.5" />
-          {r.done && <path d="M6 12 L11 17 L19 7" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
-          <rect x="36" y="8" width={r.w} height="9" rx="4.5" className="wv-text" opacity={r.done ? 0.4 : 1} />
+        <g key={i} transform={`translate(24 ${22 + i * 32})`}>
+          <rect width="14" height="14" rx="2" className={r.done ? "wv-accent" : "wv-box"} />
+          {r.done && <path d="M3.5 7.5 L6 10 L10.5 4.5" fill="none" stroke="var(--bg)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />}
+          <rect x="26" y="4" width={r.w} height="6" rx="1" className="wv-text" opacity={r.done ? 0.45 : 1} />
+          <line x1="0" x2="196" y1="24" y2="24" className="wv-grid" />
         </g>
       ))}
-      <g transform="translate(240 30)">
-        <rect width="146" height="112" rx="12" className="wv-term" />
-        <text x="14" y="30" className="wv-code">{">"} run report</text>
-        <rect x="14" y="44" width="96" height="7" rx="3.5" fill="#8f73d9" opacity=".8" />
-        <rect x="14" y="60" width="70" height="7" rx="3.5" fill="#8f73d9" opacity=".8" />
-        <text x="14" y="94" className="wv-code ok">done ♥</text>
+      <g transform="translate(240 18)">
+        <rect width="146" height="124" rx="4" className="wv-frame" />
+        <text x="12" y="20" className="wv-label strong">Run log</text>
+        <line x1="0" x2="146" y1="30" y2="30" className="wv-grid" />
+        {[0, 1, 2].map((i) => (
+          <g key={i} transform={`translate(12 ${48 + i * 22})`}>
+            <circle cx="3" cy="-3" r="3" className={i === 2 ? "wv-accent" : "wv-pin"} />
+            <rect x="12" y="-6" width={[84, 70, 92][i]} height="5" rx="1" className="wv-text" />
+          </g>
+        ))}
+        <text x="12" y="114" className="wv-label">Report sent</text>
       </g>
     </svg>
   );

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Illustrative only, not real doctor data: a map of doctors where similar
-// profiles sit close together. Pink hearts are survey respondents; ringed
+// profiles sit close together. Filled dots are survey respondents; ringed
 // dots near them are the lookalikes the model would surface.
 
 function rng(seed: number) {
@@ -38,9 +38,8 @@ const background = others.filter((p) => !lookalikes.includes(p) && Math.min(...p
 const nearestIndex = (p: Pt) => prescribers.reduce((best, q, i) => (dist(p, q) < dist(p, prescribers[best]) ? i : best), 0);
 const owners = lookalikes.map(nearestIndex);
 
-const HEART = "M0 6s-9-5.5-11.5-11.2C-13.3-9.4-10.8-14-6.4-14c2.6 0 4.4 1.4 6.4 3.8 2-2.4 3.8-3.8 6.4-3.8 4.4 0 6.9 4.6 5 8.8C9 0.5 0 6 0 6Z";
 
-// Hover, focus or tap a survey respondent (heart) to highlight the lookalikes the model links to them.
+// Hover, focus or tap a survey respondent (filled dot) to highlight the lookalikes the model links to them.
 // Changing runKey replays the search animation.
 export default function LookalikeMap({ runKey = 0 }: { runKey?: number }) {
   const box = useRef<HTMLDivElement>(null);
@@ -65,12 +64,12 @@ export default function LookalikeMap({ runKey = 0 }: { runKey?: number }) {
     const narrow = W < 420;
 
     svg = (
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className={focus === null ? undefined : "lk-focus"} role="group" aria-label="Illustrative map of doctors. Pink hearts mark doctors who answered a survey; nearby doctors who behave like them are ringed as lookalikes, while the rest stay faded.">
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className={focus === null ? undefined : "lk-focus"} role="group" aria-label="Illustrative map of doctors. Filled dots mark doctors who answered a survey; nearby doctors who behave like them are ringed as lookalikes, while the rest stay faded.">
         {centers.map((c, i) => (
           <circle key={i} cx={X(c.x)} cy={Y(c.y)} r={rr} className="lk-halo" />
         ))}
         {background.map((p, i) => (
-          <circle key={i} cx={X(p.x)} cy={Y(p.y)} r={3.2} className="lk-dot" />
+          <circle key={i} cx={X(p.x)} cy={Y(p.y)} r={2.5} className="lk-dot" />
         ))}
         <g key={runKey}>
           {lookalikes.map((p, i) => {
@@ -79,14 +78,13 @@ export default function LookalikeMap({ runKey = 0 }: { runKey?: number }) {
             return <line key={i} x1={X(q.x)} y1={Y(q.y)} x2={X(p.x)} y2={Y(p.y)} className={cls} style={{ ["--d" as string]: `${0.3 + i * 0.1}s` }} />;
           })}
           {lookalikes.map((p, i) => (
-            <circle key={i} cx={X(p.x)} cy={Y(p.y)} r={5.5} className={focus !== null && owners[i] !== focus ? "lk-new dim" : "lk-new"} style={{ ["--d" as string]: `${0.3 + i * 0.1}s` }} />
+            <circle key={i} cx={X(p.x)} cy={Y(p.y)} r={4} className={focus !== null && owners[i] !== focus ? "lk-new dim" : "lk-new"} style={{ ["--d" as string]: `${0.3 + i * 0.1}s` }} />
           ))}
         </g>
         {prescribers.map((p, i) => (
-          <g key={i} transform={`translate(${X(p.x)} ${Y(p.y) + 4})`}>
-            <path
-              d={HEART}
-              transform="scale(0.85)"
+          <g key={i} transform={`translate(${X(p.x)} ${Y(p.y)})`}>
+            <circle
+              r={5.5}
               className={focus === i ? "lk-rx on" : "lk-rx"}
               tabIndex={0}
               role="button"
@@ -100,8 +98,8 @@ export default function LookalikeMap({ runKey = 0 }: { runKey?: number }) {
             />
           </g>
         ))}
-        <text x={X(centers[0].x)} y={Y(centers[0].y) - rr - 10} textAnchor="middle" className="lk-ann">survey respondents</text>
-        <text x={X(centers[1].x) + (narrow ? 0 : rr * 0.2)} y={Y(centers[1].y) + rr + 24} textAnchor="middle" className="lk-ann rose">lookalike doctors</text>
+        <text x={X(centers[0].x)} y={Y(centers[0].y) - rr - 10} textAnchor="middle" className="lk-ann">Survey respondents</text>
+        <text x={X(centers[1].x) + (narrow ? 0 : rr * 0.2)} y={Y(centers[1].y) + rr + 24} textAnchor="middle" className="lk-ann rose">Lookalike doctors</text>
       </svg>
     );
   }
