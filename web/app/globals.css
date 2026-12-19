@@ -108,7 +108,7 @@ button { font: inherit; color: inherit; }
 .socials { display: flex; gap: 18px; }
 .portrait { position: relative; perspective: 900px; justify-self: center; width: 100%; max-width: 400px; }
 .portrait-card { position: relative; border-radius: 28px; overflow: hidden; background: linear-gradient(170deg, var(--petal), var(--lilac)); aspect-ratio: 4 / 5; transform-style: preserve-3d; transition: transform .35s ease-out; box-shadow: 0 30px 60px -30px rgba(28, 21, 32, .35); animation: rise .8s cubic-bezier(.2, .8, .2, 1) .1s both; }
-.portrait-card img { position: absolute; left: 50%; bottom: 0; width: 112%; height: auto; transform: translateX(-50%); }
+.portrait-card img { position: absolute; left: 50%; bottom: 0; height: 93%; width: auto; max-width: none; transform: translateX(-50%); }
 .portrait-glare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .35), transparent 55%); mix-blend-mode: soft-light; }
 .portrait-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; font-size: 14px; color: var(--mute); }
 .portrait-meta strong { color: var(--ink); font-weight: 700; }
