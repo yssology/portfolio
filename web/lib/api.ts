@@ -11,14 +11,15 @@ export type Job = {
 export type Build = { title: string; where: string; area: "Healthcare" | "Energy"; text: string; featured?: boolean; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
-export type ResumeJob = { role: string; org: string; place: string; when: string; points: string[] };
+export type ResumeJob = { role: string; org: string; place: string; when: string; about: string; points: string[] };
+export type ResumeEntry = { title: string; place?: string; sub: string; when: string; points: string[] };
 export type Resume = {
-  title: string;
-  summary: string;
+  links: { label: string; href: string }[];
+  education: ResumeEntry[];
   jobs: ResumeJob[];
+  projects: ResumeEntry[];
   skills: { group: string; items: string }[];
-  certs: { group: string; items: string }[];
-  awards: string[];
+  certs: string[];
 };
 
 export type Profile = {

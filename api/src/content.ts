@@ -15,14 +15,15 @@ export type Build = { title: string; where: string; area: "Healthcare" | "Energy
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
 
-export type ResumeJob = { role: string; org: string; place: string; when: string; points: string[] };
+export type ResumeJob = { role: string; org: string; place: string; when: string; about: string; points: string[] };
+export type ResumeEntry = { title: string; place?: string; sub: string; when: string; points: string[] };
 export type Resume = {
-  title: string;
-  summary: string;
+  links: { label: string; href: string }[];
+  education: ResumeEntry[];
   jobs: ResumeJob[];
+  projects: ResumeEntry[];
   skills: { group: string; items: string }[];
-  certs: { group: string; items: string }[];
-  awards: string[];
+  certs: string[];
 };
 
 export type Profile = {
@@ -209,17 +210,29 @@ export const profile: Profile = {
   ],
   education: [{ school: "University of the Philippines", degree: "BS Computer Science", years: "2019–2023" }],
 
-  // One-page resume at /resume. Shorter than the website text so it fits on one printed page.
+  // One-page resume at /resume, in a classic document layout. Shorter than the website text so it fits on one printed page.
   resume: {
-    title: "Data Analyst",
-    summary:
-      "Data analyst building machine learning models, data pipelines and dashboards in Python and SQL, from HCP targeting for pharma brands across Southeast Asia to electricity price forecasting.",
+    links: [
+      { label: "alyssaalexandralee@gmail.com", href: "mailto:alyssaalexandralee@gmail.com" },
+      { label: "linkedin.com/in/alyssaalexandralee", href: "https://www.linkedin.com/in/alyssaalexandralee/" },
+      { label: "alyssa-lee.vercel.app", href: "https://alyssa-lee.vercel.app" },
+    ],
+    education: [
+      {
+        title: "University of the Philippines",
+        place: "Philippines",
+        sub: "Bachelor of Science in Computer Science",
+        when: "2019 - 2023",
+        points: ["1st runner-up, Diliman Solutions Challenge 2022, with the thesis app Mapuslan (2nd of 16 teams)."],
+      },
+    ],
     jobs: [
       {
         role: "Data Analyst",
         org: "Docquity",
-        place: "Taguig, PH, Hybrid",
-        when: "Apr 2026 – Present",
+        place: "Taguig, PH",
+        when: "Apr 2026 - Present",
+        about: "Professional network for doctors across Southeast Asia.",
         points: [
           "Built a weekly HCP lookalike model across 21 therapy areas, seeded by survey respondents.",
           "Built the AIDE Lookalike App, scoring 500K+ doctors with CatBoost; used in 5 countries.",
@@ -230,8 +243,9 @@ export const profile: Profile = {
       {
         role: "Energy Data Scientist",
         org: "Primelectric Holdings Inc.",
-        place: "Iloilo City, PH, On-site",
-        when: "Sep 2025 – Apr 2026",
+        place: "Iloilo City, PH",
+        when: "Sep 2025 - Apr 2026",
+        about: "Parent company of MORE Power, active in the Visayas electricity market.",
         points: [
           "Led a WESM price forecasting tool: ML models served via REST API and automated pipelines.",
           "Automated workflows in Python, maintained dashboards and prepared the end-of-day report.",
@@ -240,8 +254,9 @@ export const profile: Profile = {
       {
         role: "Energy Sourcing and Trading Specialist",
         org: "MORE Power",
-        place: "Iloilo City, PH, On-site",
-        when: "May 2024 – Sep 2025",
+        place: "Iloilo City, PH",
+        when: "May 2024 - Sep 2025",
+        about: "Electricity distribution utility serving Iloilo City.",
         points: [
           "Built real-time trading, rates and statistics dashboards for MORE Power and NEPC.",
           "Mapped power producers in QGIS by utilities served and generation cost.",
@@ -250,31 +265,39 @@ export const profile: Profile = {
       {
         role: "Artificial Intelligence Intern",
         org: "Suvidha Foundation",
-        place: "Remote, Internship",
-        when: "Mar – Apr 2024",
-        points: [],
+        place: "Remote",
+        when: "Mar 2024 - Apr 2024",
+        about: "Non-profit organization offering remote internships.",
+        points: ["Completed a two-month AI internship with a completion certificate."],
       },
       {
         role: "Data Analytics Intern",
-        org: "Dashlabs.ai (YC W21)",
-        place: "Remote, Internship",
-        when: "Jun – Aug 2022",
+        org: "Dashlabs.ai",
+        place: "Remote",
+        when: "Jun 2022 - Aug 2022",
+        about: "Y Combinator (W21) healthtech startup.",
         points: ["Built a Selenium scraper for medical laboratory test data and did EDA for a PhilHealth project."],
       },
     ],
+    projects: [
+      {
+        title: "Mapuslan",
+        sub: "Undergraduate thesis | Mobile app",
+        when: "2022 - 2023",
+        points: ["Built a mobile app that sorts waste into categories with the YOLOv5 object detection model."],
+      },
+    ],
     skills: [
-      { group: "Languages and web", items: "Python, SQL, TypeScript, Java, Dart, Next.js, Flask" },
-      { group: "Data", items: "PostgreSQL, Amazon Redshift, data pipelines, data modeling, Tableau, QGIS" },
+      { group: "Languages", items: "Python, SQL, TypeScript, Java, Dart, HTML, CSS" },
+      { group: "Data", items: "PostgreSQL, Amazon Redshift, data pipelines, data modeling, Selenium" },
       { group: "Machine learning", items: "CatBoost, forecasting, computer vision (YOLOv5), statistics" },
+      { group: "Visualization and web", items: "Tableau, QGIS, Next.js, Flask" },
     ],
     certs: [
-      {
-        group: "Certifications",
-        items:
-          "Microsoft Foundations of AI and ML (2026), IBM EDA for ML (2025), Tableau (2025)",
-      },
-      { group: "Training", items: "PEMC courses on WESM governance, market monitoring, reserves and forecasting (2025–26)" },
+      "Foundations of AI and Machine Learning, Microsoft (2026)",
+      "Exploratory Data Analysis for Machine Learning, IBM (2025)",
+      "Introduction to Tableau, Tableau Learning Partner (2025)",
+      "PEMC trainings: WESM governance, market monitoring, reserves, forecast accuracy (2025 - 2026)",
     ],
-    awards: ["Thesis: Mapuslan, a YOLOv5 waste classification app; 1st runner-up, Diliman Solutions Challenge"],
   },
 };
