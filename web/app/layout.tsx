@@ -1,35 +1,38 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/bebas-neue/400.css";
 import "@fontsource/montserrat/400.css";
-import "@fontsource/montserrat/400-italic.css";
-import "@fontsource/montserrat/500-italic.css";
 import "@fontsource/montserrat/600.css";
 import "@fontsource/montserrat/600-italic.css";
 import "@fontsource/montserrat/700.css";
-import "@fontsource/montserrat/800.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Alyssa Alexandra Lee",
+  title: "Alyssa Alexandra Lee | Data Analyst",
   description:
-    "Data analyst working in Python, SQL and machine learning. Experience in electricity price forecasting, real-time trading dashboards and data pipelines.",
+    "Data analyst at Docquity building HCP lookalike models, content preference models and dashboards in Python, SQL and machine learning. Previously forecasting electricity prices in the Philippine spot market.",
   openGraph: {
-    title: "Alyssa Alexandra Lee",
-    description: "Data analyst working in Python, SQL and machine learning.",
+    title: "Alyssa Alexandra Lee | Data Analyst",
+    description: "Lookalike models, preference models and dashboards in Python, SQL and machine learning.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffd9e4" },
-    { media: "(prefers-color-scheme: dark)", color: "#1f0e17" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#131116" },
   ],
 };
 
+// Pick the saved theme (or the system one) before the page paints, so there is no flash
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

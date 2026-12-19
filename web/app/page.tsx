@@ -1,220 +1,240 @@
 import ContactForm from "@/components/ContactForm";
-import { Flower, Heart, Rosette, Sparkle } from "@/components/Ornaments";
-import LookalikeMap from "@/components/LookalikeMap";
-import IdCard from "@/components/IdCard";
-import WorkVisual from "@/components/WorkVisual";
+import { CopyEmail, CountUp, Rotator, TiltPortrait } from "@/components/HeroBits";
+import Nav from "@/components/Nav";
+import Work from "@/components/Work";
 import { getProfile } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
-const polaroidTints = ["var(--petal)", "var(--lilac)", "var(--butter)", "var(--peach)"];
+const ROTATING = ["lookalike audiences", "content preferences", "price forecasts", "live dashboards", "pipelines that run themselves"];
+
+function Plus() {
+  return (
+    <span className="chev" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+    </span>
+  );
+}
 
 export default async function Home() {
   const p = await getProfile();
-  const [featured, ...builds] = [...p.builds].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
-  const [first, ...rest] = p.name.split(" ");
+  const city = p.location.split(",")[0];
+  const nameParts = p.name.split(" ");
+  const last = nameParts.pop();
+  const certsShown = p.certs.slice(0, 4);
+  const certsMore = p.certs.slice(4);
 
   return (
     <>
-      <header className="top">
-        <div className="wrap top-in">
-          <a href="#" className="mark" aria-label={`${p.name}, back to top`}>
-            <Sparkle size={16} /> Yssa
-          </a>
-          <nav aria-label="Sections">
-            <a href="#experience">Experience</a>
-            <a href="#work">Work</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
+      <Nav />
 
-      <main>
+      <main id="top">
+        {/* Hero */}
         <section className="hero" aria-labelledby="name">
-          <Sparkle className="spark s1" size={34} />
-          <Sparkle className="spark s2" size={18} />
-          <Sparkle className="spark s3" size={24} />
           <div className="wrap hero-in">
-            <div className="intro">
-              <p className="hello">Hi, I’m</p>
+            <div>
+              <p className="hello">Hi, I’m Yssa</p>
               <h1 id="name">
-                {first}
+                {nameParts.join(" ")}
                 <br />
-                {rest.join(" ")}
+                {last}
               </h1>
-              <p className="role">{p.role}</p>
+              <Rotator words={ROTATING} />
               <p className="lede">{p.intro}</p>
-              <ul className="chips hero-tools" aria-label="Tools I work with">
-                {p.tools.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-              <div className="cta">
-                <a className="pill solid" href="#contact">Get in touch</a>
-                <a className="pill ghost" href={p.links.linkedin}>LinkedIn</a>
-                <a className="pill ghost" href={p.links.github}>GitHub</a>
+              <div className="hero-cta">
+                <a className="btn primary" href="#work">See my work</a>
+                <a className="btn" href="#contact">Get in touch</a>
+                <span className="socials">
+                  <a className="text-link" href={p.links.linkedin}>LinkedIn</a>
+                  <a className="text-link" href={p.links.github}>GitHub</a>
+                </span>
               </div>
-              <p className="where">Based in {p.location}</p>
             </div>
-
-            <IdCard name={p.name} nickname="Yssa" role={p.jobs.find((j) => j.current)?.role ?? "Data Analyst"} location={p.location} tools={p.tools} />
+            <TiltPortrait name={p.name} city={city} timeZone="Asia/Manila" />
           </div>
         </section>
 
-        <section className="band blush" id="experience" aria-labelledby="exp-h">
+        {/* Impact numbers */}
+        {p.impact.length > 0 && (
+          <section className="impact" aria-label="Impact at a glance">
+            <div className="wrap">
+              <ul className="impact-grid">
+                {p.impact.map((m) => (
+                  <li key={m.label}>
+                    <CountUp value={m.value} suffix={m.suffix} />
+                    <p className="impact-label">{m.label}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* Selected work */}
+        <section className="section" id="work" aria-labelledby="work-h" style={{ borderTop: 0 }}>
           <div className="wrap">
-            <div className="head">
+            <div className="section-head">
+              <h2 id="work-h">Selected work</h2>
+              <p>Models, apps and dashboards I’ve built on the job, from healthcare marketing to electricity trading.</p>
+            </div>
+            <Work builds={p.builds} />
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section className="section" id="experience" aria-labelledby="exp-h">
+          <div className="wrap">
+            <div className="section-head">
               <h2 id="exp-h">Experience</h2>
-              <p>From web scraping as an intern to forecasting a national electricity market, then data work in healthcare.</p>
+              <p>From web scraping as an intern to forecasting a national electricity market, then data work in healthcare. Open a role to read more.</p>
             </div>
             <ol className="timeline">
               {p.jobs.map((j) => (
-                <li key={j.role + j.when} className={j.current ? "job now" : "job"}>
-                  <p className="when">{j.when}</p>
-                  <Flower className="bloom" />
-                  <div className="job-body">
-                    <h3>{j.role}</h3>
-                    <p className="org">{j.org}</p>
-                    <p className="place">{j.place}</p>
-                    <ul>
-                      {j.points.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                    {j.tools && (
-                      <ul className="chips" aria-label="Tools">
-                        {j.tools.map((t) => (
-                          <li key={t}>{t}</li>
+                <li key={j.role + j.when}>
+                  <details className="role" open={j.current}>
+                    <summary>
+                      <span className="when">{j.when}</span>
+                      <div>
+                        <h3>
+                          {j.role}
+                          {j.current && <span className="now-badge">Now</span>}
+                        </h3>
+                        <p className="org">
+                          <b>{j.org}</b>, {j.place}
+                        </p>
+                      </div>
+                      <Plus />
+                    </summary>
+                    <div className="role-body">
+                      <ul>
+                        {j.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
                         ))}
                       </ul>
-                    )}
-                  </div>
+                    </div>
+                  </details>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className="band lilac" id="work" aria-labelledby="work-h">
+        {/* Projects */}
+        <section className="section" id="projects" aria-labelledby="proj-h">
           <div className="wrap">
-            <div className="head">
-              <h2 id="work-h">Selected work</h2>
-              <p>Models, apps and dashboards I’ve built on the job, from healthcare marketing to electricity trading. The pictures are illustrations, not real data.</p>
-            </div>
-            {featured && (
-            <article className={featured.visual ? "feature with-visual" : "feature"}>
-              <span className="tape" aria-hidden="true" />
-              <div className="feature-text">
-                <p className="meta">{featured.where}</p>
-                <h3>{featured.title}</h3>
-                <p>{featured.text}</p>
-              </div>
-              {featured.visual === "lookalike" && (
-                <figure className="feature-map">
-                  <LookalikeMap />
-                  <figcaption>Illustrative map, not real doctor data.</figcaption>
-                </figure>
-              )}
-            </article>
-            )}
-            <div className="stickers">
-              {builds.map((b) => (
-                <article key={b.title} className="sticker">
-                  {b.visual && b.visual !== "lookalike" && <WorkVisual kind={b.visual} />}
-                  <p className="meta">{b.where}</p>
-                  <h3>{b.title}</h3>
-                  <p>{b.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="band blush" id="projects" aria-labelledby="proj-h">
-          <div className="wrap">
-            <div className="head">
+            <div className="section-head">
               <h2 id="proj-h">Projects</h2>
               <p>University and personal projects, from computer vision to mobile apps.</p>
             </div>
-            <ul className="polaroids">
-              {p.projects.map((pr, i) => (
-                <li key={pr.title} className="polaroid">
-                  <div className="photo" style={{ background: polaroidTints[i % polaroidTints.length] }}>
-                    <span className="year">{pr.year}</span>
-                    <h3>{pr.title}</h3>
-                  </div>
-                  <p className="stack">{pr.stack.join(", ")}</p>
-                  <p>{pr.text}</p>
+            <ul className="projects">
+              {p.projects.map((pr) => (
+                <li key={pr.title}>
+                  <details className="project">
+                    <summary>
+                      <span className="yr">{pr.year}</span>
+                      <h3>{pr.title}</h3>
+                      <span className="stack">{pr.stack.join(", ")}</span>
+                      <span className="plus" aria-hidden="true">+</span>
+                    </summary>
+                    <p className="project-body">{pr.text}</p>
+                  </details>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="band petal" id="skills" aria-labelledby="sk-h">
+        {/* Skills and credentials */}
+        <section className="section" id="skills" aria-labelledby="sk-h">
           <div className="wrap">
-            <div className="head">
-              <h2 id="sk-h">Skills and credentials</h2>
+            <div className="section-head">
+              <h2 id="sk-h">Skills</h2>
+              <p>The tools I use day to day, grouped by where they sit in the work.</p>
             </div>
-            <div className="split">
-              <div className="col">
-                <div className="award">
-                  <Rosette size={64} />
-                  <div>
-                    <p className="award-title">{p.award.title}</p>
-                    <p className="award-event">{p.award.event}</p>
-                    <p>{p.award.text}</p>
-                  </div>
+            <div className="skills">
+              {p.skills.map((s) => (
+                <div key={s.group}>
+                  <h3>{s.group}</h3>
+                  <ul className="tags">
+                    {s.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
                 </div>
-                {p.skills.map((s) => (
-                  <div key={s.group} className="skill-group">
-                    <h3>{s.group}</h3>
-                    <ul className="chips">
-                      {s.items.map((it) => (
-                        <li key={it}>{it}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+              ))}
+            </div>
+
+            <div className="creds">
+              <div>
+                <div className="cred-card">
+                  <p className="k">Award</p>
+                  <h3>{p.award.title}</h3>
+                  <p>
+                    <b>{p.award.event}.</b> {p.award.text}
+                  </p>
+                </div>
                 {p.education.map((e) => (
-                  <div key={e.school} className="edu">
-                    <p className="edu-school">{e.school}</p>
+                  <div key={e.school} className="cred-card">
+                    <p className="k">Education</p>
+                    <h3>{e.school}</h3>
                     <p>
                       {e.degree}, {e.years}
                     </p>
                   </div>
                 ))}
               </div>
-              <div className="col">
+              <div>
                 <h3 className="certs-h">Certifications</h3>
                 <ul className="certs">
-                  {p.certs.map((c) => (
+                  {certsShown.map((c) => (
                     <li key={c.name + c.date}>
-                      <Sparkle size={12} className="bullet" />
-                      <div>
-                        <p className="cert-name">{c.name}</p>
-                        <p className="cert-by">{c.issuer}</p>
-                      </div>
-                      <span className="cert-date">{c.date}</span>
+                      <span>
+                        {c.name}
+                        <br />
+                        <span className="by">{c.issuer}</span>
+                      </span>
+                      <span className="date">{c.date}</span>
                     </li>
                   ))}
                 </ul>
+                {certsMore.length > 0 && (
+                  <details className="more">
+                    <summary>
+                      <span className="show">Show all {p.certs.length}</span>
+                      <span className="hide">Show fewer</span>
+                    </summary>
+                    <ul className="certs">
+                      {certsMore.map((c) => (
+                        <li key={c.name + c.date}>
+                          <span>
+                            {c.name}
+                            <br />
+                            <span className="by">{c.issuer}</span>
+                          </span>
+                          <span className="date">{c.date}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
               </div>
             </div>
           </div>
         </section>
 
-        <section className="band plum" id="contact" aria-labelledby="c-h">
+        {/* Contact */}
+        <section className="section contact" id="contact" aria-labelledby="c-h">
           <div className="wrap contact-in">
             <div>
               <h2 id="c-h">Let’s talk data</h2>
-              <p>I’m glad to hear about forecasting, dashboards, data pipelines, or a role where I can do more of them. Send a note here or email me directly.</p>
-              <p className="addr">{p.email}</p>
-              <div className="cta">
-                <a className="pill light" href={`mailto:${p.email}`}>Email me</a>
-                <a className="pill outline-light" href={p.links.linkedin}>LinkedIn</a>
-                <a className="pill outline-light" href={p.links.github}>GitHub</a>
+              <p className="lead">I’m glad to hear about lookalike models, forecasting, dashboards and data pipelines. Send a note here or email me directly.</p>
+              <div className="email-row">
+                <a className="email text-link" href={`mailto:${p.email}`}>{p.email}</a>
+                <CopyEmail email={p.email} />
+              </div>
+              <div className="socials">
+                <a className="text-link" href={p.links.linkedin}>LinkedIn</a>
+                <a className="text-link" href={p.links.github}>GitHub</a>
               </div>
             </div>
             <ContactForm email={p.email} />
@@ -223,8 +243,9 @@ export default async function Home() {
       </main>
 
       <footer className="foot">
-        <div className="wrap">
-          <Heart size={14} /> {new Date().getFullYear()} {p.name}
+        <div className="wrap foot-in">
+          <span>© {new Date().getFullYear()} {p.name}</span>
+          <span>Built with Next.js and Hono</span>
         </div>
       </footer>
     </>

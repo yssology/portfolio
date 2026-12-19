@@ -25,7 +25,7 @@ const R = 0.17; // similarity radius, in map units
 
 const rand = rng(7);
 const prescribers: Pt[] = centers.flatMap((c) =>
-  Array.from({ length: 4 }, () => ({ x: c.x + (rand() - 0.5) * 0.09, y: c.y + (rand() - 0.5) * 0.09 })),
+  [[-1, -1], [1, -0.6], [-0.4, 1], [0.9, 0.9]].map(([dx, dy]) => ({ x: c.x + dx * 0.05 + (rand() - 0.5) * 0.02, y: c.y + dy * 0.05 + (rand() - 0.5) * 0.02 })),
 );
 const others: Pt[] = Array.from({ length: 110 }, () => ({ x: 0.04 + rand() * 0.92, y: 0.06 + rand() * 0.88 }));
 const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -35,13 +35,17 @@ const lookalikes = others
   .sort((a, b) => a.d - b.d)
   .map(({ p }) => p);
 const background = others.filter((p) => !lookalikes.includes(p) && Math.min(...prescribers.map((q) => dist(p, q))) > 0.03);
-const nearest = (p: Pt) => prescribers.reduce((best, q) => (dist(p, q) < dist(p, best) ? q : best));
+const nearestIndex = (p: Pt) => prescribers.reduce((best, q, i) => (dist(p, q) < dist(p, prescribers[best]) ? i : best), 0);
+const owners = lookalikes.map(nearestIndex);
 
 const HEART = "M0 6s-9-5.5-11.5-11.2C-13.3-9.4-10.8-14-6.4-14c2.6 0 4.4 1.4 6.4 3.8 2-2.4 3.8-3.8 6.4-3.8 4.4 0 6.9 4.6 5 8.8C9 0.5 0 6 0 6Z";
 
-export default function LookalikeMap() {
+// Hover, focus or tap a survey respondent (heart) to highlight the lookalikes the model links to them.
+// Changing runKey replays the search animation.
+export default function LookalikeMap({ runKey = 0 }: { runKey?: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
+  const [focus, setFocus] = useState<number | null>(null);
 
   useEffect(() => {
     const el = box.current;
@@ -61,22 +65,40 @@ export default function LookalikeMap() {
     const narrow = W < 420;
 
     svg = (
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative map of doctors. Pink hearts mark doctors who answered a survey; nearby doctors who behave like them are ringed as lookalikes, while the rest stay faded.">
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className={focus === null ? undefined : "lk-focus"} role="group" aria-label="Illustrative map of doctors. Pink hearts mark doctors who answered a survey; nearby doctors who behave like them are ringed as lookalikes, while the rest stay faded.">
         {centers.map((c, i) => (
           <circle key={i} cx={X(c.x)} cy={Y(c.y)} r={rr} className="lk-halo" />
         ))}
         {background.map((p, i) => (
           <circle key={i} cx={X(p.x)} cy={Y(p.y)} r={3.2} className="lk-dot" />
         ))}
-        {lookalikes.map((p, i) => {
-          const q = nearest(p);
-          return <line key={i} x1={X(q.x)} y1={Y(q.y)} x2={X(p.x)} y2={Y(p.y)} className="lk-link" style={{ ["--d" as string]: `${0.6 + i * 0.12}s` }} />;
-        })}
-        {lookalikes.map((p, i) => (
-          <circle key={i} cx={X(p.x)} cy={Y(p.y)} r={5.5} className="lk-new" style={{ ["--d" as string]: `${0.6 + i * 0.12}s` }} />
-        ))}
+        <g key={runKey}>
+          {lookalikes.map((p, i) => {
+            const q = prescribers[owners[i]];
+            const cls = focus === null ? "lk-link" : owners[i] === focus ? "lk-link on" : "lk-link dim";
+            return <line key={i} x1={X(q.x)} y1={Y(q.y)} x2={X(p.x)} y2={Y(p.y)} className={cls} style={{ ["--d" as string]: `${0.3 + i * 0.1}s` }} />;
+          })}
+          {lookalikes.map((p, i) => (
+            <circle key={i} cx={X(p.x)} cy={Y(p.y)} r={5.5} className={focus !== null && owners[i] !== focus ? "lk-new dim" : "lk-new"} style={{ ["--d" as string]: `${0.3 + i * 0.1}s` }} />
+          ))}
+        </g>
         {prescribers.map((p, i) => (
-          <path key={i} d={HEART} transform={`translate(${X(p.x)} ${Y(p.y) + 4}) scale(0.8)`} className="lk-rx" />
+          <g key={i} transform={`translate(${X(p.x)} ${Y(p.y) + 4})`}>
+            <path
+              d={HEART}
+              transform="scale(0.85)"
+              className={focus === i ? "lk-rx on" : "lk-rx"}
+              tabIndex={0}
+              role="button"
+              aria-label={`Survey respondent ${i + 1}: show their ${owners.filter((o) => o === i).length} lookalike doctors`}
+              aria-pressed={focus === i}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setFocus(i)}
+              onPointerLeave={(e) => e.pointerType === "mouse" && setFocus(null)}
+              onClick={() => setFocus((f) => (f === i ? null : i))}
+              onFocus={() => setFocus(i)}
+              onBlur={() => setFocus(null)}
+            />
+          </g>
         ))}
         <text x={X(centers[0].x)} y={Y(centers[0].y) - rr - 10} textAnchor="middle" className="lk-ann">survey respondents</text>
         <text x={X(centers[1].x) + (narrow ? 0 : rr * 0.2)} y={Y(centers[1].y) + rr + 24} textAnchor="middle" className="lk-ann rose">lookalike doctors</text>

@@ -11,7 +11,7 @@ export type Job = {
   tools?: string[];
 };
 
-export type Build = { title: string; where: string; text: string; featured?: boolean; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
+export type Build = { title: string; where: string; area: "Healthcare" | "Energy"; text: string; featured?: boolean; visual?: "lookalike" | "themes" | "pillars" | "forecast" | "trading" | "plantmap" | "tracker" };
 export type Project = { year: string; title: string; stack: string[]; text: string };
 export type Cert = { name: string; issuer: string; date: string; url?: string };
 
@@ -21,6 +21,7 @@ export type Profile = {
   intro: string;
   location: string;
   tools: string[];
+  impact: { value: number; suffix?: string; label: string }[];
   email: string;
   links: { linkedin: string; github: string };
   jobs: Job[];
@@ -40,6 +41,13 @@ export const profile: Profile = {
   location: "Makati, Philippines",
   // Tags under the intro
   tools: ["Python", "SQL", "Machine learning", "PostgreSQL", "Redshift", "Next.js", "Tableau"],
+  // Big numbers under the hero (they count up as visitors scroll to them)
+  impact: [
+    { value: 500, suffix: "K+", label: "doctors scored by the AIDE Lookalike App" },
+    { value: 21, label: "therapy areas with weekly lookalike audiences" },
+    { value: 7, label: "medical content themes assigned to each HCP every quarter" },
+    { value: 5, label: "countries where the app has powered campaigns" },
+  ],
   email: "alyssaalexandralee@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/alyssaalexandralee/",
@@ -109,42 +117,49 @@ export const profile: Profile = {
       featured: true,
       visual: "lookalike",
       title: "HCP lookalike model and AIDE Lookalike App",
+      area: "Healthcare",
       where: "Docquity, 2026",
       text: "A therapy-area-level model that finds doctors who behave on Docquity like those who answered each therapy area’s surveys, giving brands a ranked audience refreshed weekly across 21 therapy areas. The AIDE Lookalike App turns a brand’s HCP survey into a lookalike list, scoring a 500K+ doctor network with a CatBoost model, and has been used on campaigns across 5 countries.",
     },
     {
       visual: "themes",
       title: "Medical Theme Preference Model",
+      area: "Healthcare",
       where: "Docquity, 2026",
       text: "Assigns each HCP across five Southeast Asian markets a quarterly preference among seven medical content themes, based on engagement-weighted platform activity, for content targeting.",
     },
     {
       visual: "pillars",
       title: "Integrated Pillar Scores dashboard",
+      area: "Healthcare",
       where: "Docquity, 2026",
       text: "Brings campaign performance across pillars into one view.",
     },
     {
       visual: "forecast",
       title: "WESM price forecasting tool",
+      area: "Energy",
       where: "Primelectric Holdings, 2025–2026",
       text: "Machine learning models that forecast hourly prices on the Philippine Wholesale Electricity Spot Market, served through a RESTful API and fed by automated pipelines so forecasts refresh in real time and plug into the trading team’s planning.",
     },
     {
       visual: "trading",
       title: "Energy trading, rates and statistics dashboards",
+      area: "Energy",
       where: "MORE Power and NEPC, 2024–2025",
       text: "Real-time trading dashboards for two distribution utilities, MORE Power and Negros Electric and Power Corporation, plus MORE’s rates and statistics dashboards.",
     },
     {
       visual: "plantmap",
       title: "Power plant map",
+      area: "Energy",
       where: "MORE Power, QGIS",
       text: "An interactive map of independent power producers. Click a plant to see its name, the utilities it serves and its average generation cost.",
     },
     {
       visual: "tracker",
       title: "Task tracker and automation scripts",
+      area: "Energy",
       where: "MORE Power and Primelectric",
       text: "A task tracker app for the department and Python scripts that replaced repetitive manual reporting steps.",
     },
